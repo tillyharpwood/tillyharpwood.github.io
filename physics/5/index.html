@@ -13,7 +13,7 @@
 @font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Andika';font-weight:400;font-display:swap;src:url(fonts/andika-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Andika';font-weight:700;font-display:swap;src:url(fonts/andika-latin-700-normal.woff2) format('woff2')}
-@media(max-width:640px){.top h1{flex:1 1 100%}}</style>
+@media(max-width:640px){.top h1{flex:1 1 100%!important}}</style>
 <style>
 :root{color-scheme:light;--ink:#3a2414;--paper:#fffdf7;--sky:#6a4bb8}
 *{box-sizing:border-box;min-width:0}
@@ -28,6 +28,7 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <style>
+[hidden]{display:none!important}
 .top{max-width:900px;margin:0 auto;padding:14px 14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .top h1{margin:0;flex:1;font:800 clamp(24px,5vw,36px)/1.05 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .top h1 small{display:block;font:600 15px Andika,sans-serif;color:#efe6ff;text-shadow:none}
@@ -474,11 +475,11 @@ function coverArt(n){return {1:`${basket(560,700,1.05)}${lines(410,600,3,60,26)}
 function scCoverBook(n,title,c1,c2){const words=title.replace('Psi and the ','').split(' ');let lines2=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>13){lines2.push(cur.trim());cur=w}else cur+=' '+w});lines2.push(cur.trim());
  return `<svg class="ill" viewBox="0 0 800 800">${PSI_DEFS}<defs><linearGradient id="cv${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
  <rect width="800" height="800" fill="url(#cv${n})"/>${[[90,70,10],[700,90,13],[620,40,8],[740,210,9]].map(a=>star(...a)).join('')}
- <g transform="translate(400 52)"><rect x="-230" y="-26" width="460" height="52" rx="26" fill="#ffd23f" ${st(5)}/><text y="11" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">Psi’s Big Questions · Book ${n}</text></g>
+ ${(()=>{const tg=(typeof SERIES!=='undefined')?SERIES.tag(n):'Psi’s Big Questions · Book '+n;const w=Math.max(460,tg.length*15.6+40);return `<g transform="translate(400 52)"><rect x="${-w/2}" y="-26" width="${w}" height="52" rx="26" fill="#ffd23f" ${st(5)}/><text y="11" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">${tg}</text></g>`})()}
  <text x="400" y="128" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="40" fill="#fffdf7" stroke="${K}" stroke-width="8" paint-order="stroke">Psi and the</text>
  ${lines2.map((l,i)=>`<text x="400" y="${(lines2.length>2?195:205)+i*(lines2.length>2?70:82)}" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="${lines2.length>2?70:84}" fill="#fffdf7" stroke="${K}" stroke-width="13" paint-order="stroke" stroke-linejoin="round">${l}</text>`).join('')}
  <path d="M-20 650C200 615 400 635 820 615V820H-20Z" fill="#9be38a" ${st(6)}/>
- ${coverArt(n)}
+ ${(typeof SERIES!=='undefined'&&typeof mCoverArt==='function')?mCoverArt(n):coverArt(n)}
  <g transform="translate(400 755)"><rect x="-190" y="-30" width="380" height="56" rx="28" fill="#fffdf7" ${st(4)}/><text y="9" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">by Tilly Harpwood</text></g></svg>`}
 function scEverydayLevers(){return svg(`<rect width="800" height="310" fill="#fff9e6"/>
  ${panel(30,40,230,250)}${panel(285,40,230,250)}${panel(540,40,230,250)}
