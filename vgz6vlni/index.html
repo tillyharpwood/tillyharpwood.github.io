@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Psi’s Friction Race – free extra for “Psi and the Push of the World”</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6a4bb8">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(../fonts/baloo-2-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(../fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Andika';font-weight:400;font-display:swap;src:url(../fonts/andika-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Andika';font-weight:700;font-display:swap;src:url(../fonts/andika-latin-700-normal.woff2) format('woff2')}
+@media(max-width:640px){.top h1{flex:1 1 100%!important}}</style>
+<style>
+:root{color-scheme:light;--ink:#3a2414;--paper:#fffdf7;--sky:#6a4bb8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(#6a4bb8,#a98be8 40%,#d6f6ff);min-height:100vh;color:var(--ink);font:17px/1.45 Andika,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:800 18px "Baloo 2",sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+button[aria-pressed=true]{background:#ffd23f}
+button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<style>
+[hidden]{display:none!important}
+.top{max-width:900px;margin:0 auto;padding:14px 14px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{margin:0;flex:1;font:800 clamp(24px,5vw,36px)/1.05 "Baloo 2",sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.top h1 small{display:block;font:600 15px Andika,sans-serif;color:#efe6ff;text-shadow:none}
+.card{max-width:900px;margin:12px auto 24px;background:var(--paper);border:4px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+#stage{display:block;width:100%;height:auto;background:#ffe9c6;touch-action:manipulation}
+.say{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:4px solid var(--ink);background:#f3ecff;min-height:84px}
+.say svg{width:64px;flex:none}.say p{margin:0;font-size:18px}
+.ctl{padding:14px 16px 18px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row b{font-family:"Baloo 2";font-size:18px;margin-right:4px}
+.row button[aria-pressed=true]{outline:4px solid #2f7fd6;outline-offset:2px}
+.go{background:#2f9e5b!important;color:#fff!important;font-size:22px!important;padding:0 30px!important}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.res div{border:3px solid var(--ink);border-radius:16px;padding:6px 10px;text-align:center;font-family:"Baloo 2";font-weight:800;background:#fff}
+.res span{display:block;font:700 15px Andika}
+.win{grid-column:1/-1;background:#fff4c0!important}
+.badge{display:inline-block;background:#ffd23f;border:3px solid var(--ink);border-radius:99px;padding:0 10px;font:800 14px "Baloo 2";margin-left:6px}
+input[type=range]{width:min(100%,420px);height:44px;accent-color:#2f7fd6}
+#home{max-width:900px;margin:12px auto 30px;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+#home button{padding:0;border-radius:22px;overflow:hidden;min-height:0;background:#fff}
+#home button svg{display:block;width:100%;height:auto}
+#reader svg{display:block;width:100%;height:auto}
+#rtext{padding:14px 18px;font-size:clamp(17px,2.6vw,21px);min-height:170px}#rtext p{margin:0 0 10px}#rtext .hl{background:#fff3a0;border-radius:6px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:0 16px 16px;flex-wrap:wrap}
+.note{font-size:13px;opacity:.7;padding:0 16px 14px}
+</style>
+<header class="top"><button id="back" hidden>◀ Books</button>
+ <h1 id="ttl">Psi’s Big Questions<small id="sub">Free games and read-along stories for the books by Tilly Harpwood</small></h1>
+ <button id="tPlay" aria-pressed="true" hidden>Play</button><button id="tRead" aria-pressed="false" hidden>Read me the story</button></header>
+<div id="home"></div>
+<section class="card" id="game" hidden>
+ <svg id="stage" viewBox="0 0 800 380"></svg>
+ <div class="say"><svg id="face" viewBox="-80 -110 160 200"></svg><p id="line"></p></div>
+ <div class="ctl" id="ctl"></div>
+</section>
+<section class="card" id="reader" hidden>
+ <div id="rpic"></div><div id="rtext"></div>
+ <div class="nav"><button id="prev">◀ Back</button><button id="play">▶ Read to me</button><span id="pn" style="font:800 16px 'Baloo 2'"></span><button id="next">Next ▶</button></div>
+ <p class="note">Demo voice from your device. The finished app will use a real recorded voice.</p>
+</section>
+<script>
+{
+const PSI_INK='#3a2414';
+const PSI_DEFS=`<defs>
+<linearGradient id="psiBodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f8ff"/><stop offset=".55" stop-color="#9adcff"/><stop offset="1" stop-color="#4fb0ee"/></linearGradient>
+<linearGradient id="psiCrestG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2f8fe0"/></linearGradient>
+<linearGradient id="mumHairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6ae8"/><stop offset="1" stop-color="#4b3bb8"/></linearGradient>
+<linearGradient id="mumDressG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a8ff"/><stop offset=".6" stop-color="#8f9dff"/><stop offset="1" stop-color="#5f9ef0"/></linearGradient>
+<radialGradient id="mumSkinG" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#eefaff"/><stop offset="1" stop-color="#a9e0ff"/></radialGradient>
+</defs>`;
+const _st=(w)=>`stroke="${PSI_INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+function _eye(x,y,s,iris,light,lashes,dir){
+  /* the same big glossy eyes as the wizard avatar */
+  let o=`<ellipse cx="${x}" cy="${y}" rx="${15*s}" ry="${18*s}" fill="${PSI_INK}"/>
+<ellipse cx="${x}" cy="${y}" rx="${12.6*s}" ry="${15.6*s}" fill="${iris}"/>
+<ellipse cx="${x}" cy="${y+7*s}" rx="${8.5*s}" ry="${5.5*s}" fill="${light}"/>
+<ellipse cx="${x}" cy="${y+1.5*s}" rx="${7.2*s}" ry="${9*s}" fill="#120a06"/>
+<circle cx="${x-4.5*s}" cy="${y-6*s}" r="${4.6*s}" fill="#fff"/><circle cx="${x+5*s}" cy="${y+6.5*s}" r="${2.2*s}" fill="#fff"/>`;
+  if(lashes)o+=`<path d="M${x+dir*11*s} ${y-13*s}l${dir*7*s} ${-5*s}M${x+dir*14*s} ${y-6*s}l${dir*8*s} ${-2*s}" ${_st(2.6*s)} fill="none"/>`;
+  return o;
+}
+/* little Psi: a baby wave with a curling crest, about 170 units tall, centred on her tummy */
+function psiKidSVG(){
+  const body=`<path d="M-58 8C-62-40-30-64 0-64C30-64 62-40 58 8C56 38 50 58 42 72C33 64 25 80 14 71C6 82-6 82-14 71C-25 80-33 64-42 72C-50 58-56 38-58 8Z" fill="url(#psiBodyG)" ${_st(5)}/>`;
+  const foam=`<path d="M-42 72C-33 64-25 80-14 71C-6 82 6 82 14 71C25 80 33 64 42 72" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>`;
+  const crest=`<path d="M0-62C-6-86 12-102 24-90C34-80 24-66 12-72C4-76 8-86 16-84" fill="none" ${_st(13)}/>
+<path d="M0-62C-6-86 12-102 24-90C34-80 24-66 12-72C4-76 8-86 16-84" fill="none" stroke="url(#psiCrestG)" stroke-width="7" stroke-linecap="round"/>
+<path d="M-2-70C-4-84 6-94 16-92" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+<path d="M0-64l-15-9v18ZM0-64l15-9v18Z" fill="#ff7eb6" ${_st(3)}/><circle cx="0" cy="-64" r="4.5" fill="#ff9ec2" ${_st(2.5)}/>`;
+  const ripple=`<path d="M-50 44q12-8 25 0t25 0t25 0t25 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>`;
+  const arms=`<path d="M-55 22q-18 4-22-10" fill="none" ${_st(15)}/><path d="M-55 22q-18 4-22-10" fill="none" stroke="#9adcff" stroke-width="9" stroke-linecap="round"/>
+<path d="M55 22q18 4 22-10" fill="none" ${_st(15)}/><path d="M55 22q18 4 22-10" fill="none" stroke="#9adcff" stroke-width="9" stroke-linecap="round"/>`;
+  const shine=`<ellipse cx="-30" cy="-34" rx="10" ry="16" fill="#fff" opacity=".55" transform="rotate(30 -30 -34)"/>`;
+  const face=`<g class="psiEyes">${_eye(-22,-6,1,'#2f7fd6','#8fd0ff',true,-1)}${_eye(22,-6,1,'#2f7fd6','#8fd0ff',true,1)}</g>
+<ellipse cx="-38" cy="16" rx="9" ry="5.5" fill="#ff9ec2" opacity=".75"/><ellipse cx="38" cy="16" rx="9" ry="5.5" fill="#ff9ec2" opacity=".75"/>
+<path d="M-8 18Q0 30 8 18Z" fill="#e8577a" ${_st(3)}/>`;
+  return arms+body+ripple+foam+crest+shine+face;
+}
+/* Psi's Mum: a kind, pretty wave lady, feet at 0, about 360 units tall */
+function psiMumSVG(o={}){
+  const hairBack=`<path d="M-72-300C-118-224-104-146-86-112C-98-100-90-82-74-88C-66-74-48-82-50-98L50-98C48-82 66-74 74-88C90-82 98-100 86-112C104-146 118-224 72-300Z" fill="url(#mumHairG)" ${_st(5)}/>
+<path d="M-86-112C-96-104-92-92-80-94M86-112C96-104 92-92 80-94" fill="none" stroke="#b9a6ff" stroke-width="4" stroke-linecap="round"/>`;
+  const dress=`<path d="M-34-196C-52-150-72-70-88-6C-76-16-66 4-52-6C-40 6-26-4-18-6C-8 4 8 4 18-6C26-4 40 6 52-6C66 4 76-16 88-6C72-70 52-150 34-196Z" fill="url(#mumDressG)" ${_st(5)}/>
+<path d="M-88-6C-76-16-66 4-52-6C-40 6-26-4-18-6C-8 4 8 4 18-6C26-4 40 6 52-6C66 4 76-16 88-6" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+<path d="M-60-70C-30-58 30-58 60-70" fill="none" stroke="#fff" stroke-width="4" opacity=".45" stroke-linecap="round"/>
+<path d="M-50-118C-24-108 24-108 50-118" fill="none" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>`;
+  const neck=`<path d="M-12-214V-192H12V-214Z" fill="#bfe9ff" ${_st(4)}/><path d="M-30-196Q0-176 30-196" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+  const book=o.book!==false?`<path d="M-34-128L0-120L34-128V-98L0-90L-34-98Z" fill="#fff" ${_st(4)}/><path d="M0-120V-90" ${_st(3)}/><path d="M-26-116h18M-26-108h18M8-116h18M8-108h18" stroke="#b9b0d8" stroke-width="3"/>`:'';
+  const arms=`<path d="M-36-190C-56-170-60-140-42-116" fill="none" ${_st(18)}/><path d="M-36-190C-56-170-60-140-42-116" fill="none" stroke="#b9a6ff" stroke-width="10" stroke-linecap="round"/>
+<path d="M36-190C56-170 60-140 42-116" fill="none" ${_st(18)}/><path d="M36-190C56-170 60-140 42-116" fill="none" stroke="#b9a6ff" stroke-width="10" stroke-linecap="round"/>
+${book}<circle cx="-38" cy="-112" r="10" fill="#bfe9ff" ${_st(3.5)}/><circle cx="38" cy="-112" r="10" fill="#bfe9ff" ${_st(3.5)}/>`;
+  const face=`<ellipse cx="0" cy="-268" rx="66" ry="62" fill="url(#mumSkinG)" ${_st(5)}/>
+<g class="psiEyes">${_eye(-25,-262,.95,'#8a4fd6','#cdb6ff',true,-1)}${_eye(25,-262,.95,'#8a4fd6','#cdb6ff',true,1)}</g>
+<path d="M-38-292q14-8 26-2M12-294q14-6 26 2" fill="none" stroke="#5a3fb0" stroke-width="4" stroke-linecap="round"/>
+<path d="M-3-240q3 4 6 0" fill="none" ${_st(2.6)}/>
+<ellipse cx="-42" cy="-238" rx="10" ry="6" fill="#ff9ec2" opacity=".6"/><ellipse cx="42" cy="-238" rx="10" ry="6" fill="#ff9ec2" opacity=".6"/>
+<path d="M-12-226Q0-214 12-226Q0-222-12-226Z" fill="#e8577a" ${_st(2.6)}/>`;
+  const hairFront=`<path d="M-68-276C-78-336-20-350 6-342C46-344 80-318 68-270C60-290 44-302 26-300C30-286 22-276 14-274C14-290 0-304-20-302C-40-300-58-292-68-276Z" fill="url(#mumHairG)" ${_st(4.5)}/>
+<path d="M-40-322C-20-336 20-338 44-324" fill="none" stroke="#b9a6ff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<path d="M40-330l5 10 11 1-8 7 3 11-11-6-10 6 3-11-8-7 11-1Z" fill="#ffd23f" ${_st(2.4)}/>
+<circle cx="-60" cy="-226" r="5" fill="#ffd23f" ${_st(2)}/><circle cx="60" cy="-226" r="5" fill="#ffd23f" ${_st(2)}/>`;
+  return hairBack+dress+neck+arms+face+hairFront;
+}
+
+const K='#3a2414';
+const st=(w)=>`stroke="${K}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const psi=(x,y,s=1,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${psiKidSVG()}</g>`;
+const mum=(x,y,s=1,o={})=>`<g transform="translate(${x} ${y}) scale(${s})">${psiMumSVG(o)}</g>`;
+const star=(x,y,r,f='#ffe066')=>{let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(1)+' '+(y+Math.sin(a)*rr).toFixed(1)}return `<path d="${d}Z" fill="${f}" ${st(2)}/>`};
+const lines=(x,y,n=3,len=50,gap=18)=>Array.from({length:n},(_,i)=>`<path d="M${x} ${y+i*gap}h${-len+i*10}" ${st(6)} opacity=".7"/>`).join('');
+const arrow=(x1,y1,x2,y2,c='#e8443a',w=10)=>{const a=Math.atan2(y2-y1,x2-x1),h=26;const p1=[x2-h*Math.cos(a-.5),y2-h*Math.sin(a-.5)],p2=[x2-h*Math.cos(a+.5),y2-h*Math.sin(a+.5)];
+  return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${K}" stroke-width="${w+6}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2}L${p1}L${p2}Z" fill="${c}" ${st(4)}/>`};
+const label=(x,y,t,fs=30,fill='#fffdf7')=>{const w=t.length*fs*.56+34;return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="${-fs*.85}" width="${w}" height="${fs*1.45}" rx="${fs*.7}" fill="${fill}" ${st(4)}/><text x="0" y="${fs*.28}" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="${fs}" fill="${K}">${t}</text></g>`};
+
+
+/* shared kitchen backdrop: wall, window, floor from y=F */
+function kitchen(F,H=360){return `
+<rect width="800" height="${H}" fill="#ffe9c6"/>
+<path d="M0 ${F}H800V${H}H0Z" fill="#f2c38f" ${st(5)}/>
+${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*120-30} ${F}L${i*140-120} ${H}" stroke="#e0a970" stroke-width="5"/>`).join('')}`}
+function win(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-90" y="-80" width="180" height="150" rx="40" fill="#fff4d8" ${st(6)}/><rect x="-74" y="-64" width="148" height="118" rx="30" fill="#bfe8ff"/>
+<circle cx="40" cy="-30" r="20" fill="#ffe066" ${st(3)}/><path d="M-74 30C-40 10-10 40 20 22C46 8 60 30 74 24V54H-74Z" fill="#9be38a"/><path d="M0-80V70M-90-5H90" ${st(6)}/></g>`}
+function fridge(x,F,h=300){return `<g transform="translate(${x} ${F})"><rect x="-80" y="${-h}" width="160" height="${h}" rx="34" fill="#eaf6ff" ${st(6)}/><path d="M-80 ${-h*.62}H80" ${st(5)}/><rect x="54" y="${-h+36}" width="10" height="50" rx="5" fill="#9aa0aa" ${st(3)}/><rect x="54" y="${-h*.55}" width="10" height="60" rx="5" fill="#9aa0aa" ${st(3)}/>
+<circle cx="-30" cy="${-h+50}" r="13" fill="#ff8fc5" ${st(3)}/><rect x="-14" y="${-h+70}" width="34" height="26" rx="8" fill="#ffd23f" ${st(3)}/></g>`}
+function basket(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})">
+<circle cx="-50" cy="-96" r="30" fill="#ff8fc5" ${st(4)}/><circle cx="0" cy="-104" r="34" fill="#7fd0ff" ${st(4)}/><circle cx="48" cy="-94" r="28" fill="#9be38a" ${st(4)}/>
+<path d="M-24-128q10-14 24-4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M-96-90H96L80-6Q78 6 64 6H-64Q-78 6-80-6Z" fill="#f6c46a" ${st(6)}/>
+<path d="M-90-62H90M-86-34H86" stroke="#c98f20" stroke-width="5" stroke-linecap="round"/>
+${[-60,-30,0,30,60].map(a=>`<path d="M${a} -88V4" stroke="#c98f20" stroke-width="4" stroke-linecap="round"/>`).join('')}
+<path d="M-96-90H96" ${st(7)}/></g>`}
+const cup=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-16" y="-20" width="32" height="34" rx="8" fill="#fff" ${st(4)}/><path d="M16-10q16 0 12 14q-4 8-12 6" fill="none" ${st(4)}/><path d="M-6-30c-4-8 4-10 0-18M6-30c-4-8 4-10 0-18" fill="none" stroke="#c9a47a" stroke-width="3" stroke-linecap="round"/></g>`;
+const svg=(inner,h=360)=>`<svg class="ill" viewBox="0 0 800 ${h}">${PSI_DEFS}${inner}</svg>`;
+
+function scKitchen(){return svg(`${kitchen(300,420)}${win(150,130)}${fridge(690,300,280)}
+${basket(470,385,1)}${lines(350,250,3,70,26)}
+${psi(255,272,1.25,12)}
+${label(470,60,'Whoosh… stop?',32)}`,420)}
+
+function scHands(){return svg(`${kitchen(290)}${win(620,120,.8)}
+${mum(130,350,.85,{book:false})}${cup(196,215)}
+${psi(430,215,1.2)}
+${[[350,110],[510,100],[340,260],[520,270]].map(([x,y])=>`<path d="M${x} ${y}c-10-20 10-30 0-50" fill="none" stroke="#ff7a3a" stroke-width="7" stroke-linecap="round"/>`).join('')}
+${label(430,340,'Warm hands!',28,'#ffe0c4')}`)}
+
+function scBumps(){return svg(`<rect width="800" height="360" fill="#fff1dc"/>
+<defs><clipPath id="zc"><circle cx="400" cy="180" r="150"/></clipPath></defs>
+${basket(110,300,.7)}<path d="M20 304H200" ${st(6)}/>
+<circle cx="400" cy="180" r="160" fill="#fffdf7" ${st(7)}/>
+<g clip-path="url(#zc)"><rect x="240" y="20" width="320" height="320" fill="#eef8ff"/>
+<path d="M240 170q16-26 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0V20H240Z" fill="#f6c46a" ${st(5)}/>
+<path d="M240 196q16 26 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0V340H240Z" fill="#c9a47a" ${st(5)}/></g>
+<circle cx="400" cy="180" r="150" fill="none" ${st(7)}/>
+<path d="M180 250L262 214" ${st(6)} stroke-dasharray="4 14"/>
+${label(400,100,'basket',24)}${label(400,272,'floor',24)}
+${psi(670,220,.95,-8)}
+${label(400,30,'Millions of tiny bumps!',26,'#ffd23f')}`)}
+
+function scSpace(){let s='';for(let i=0;i<60;i++){s+=`<circle cx="${(i*137)%800}" cy="${(i*89)%360}" r="${1.5+(i%4)}" fill="#fff" opacity="${.4+(i%3)*.2}"/>`}
+return svg(`<rect width="800" height="360" fill="#241c66"/>${s}
+<g transform="translate(110 340)"><circle r="120" fill="#4fb0ee" ${st(6)}/><path d="M-80-60c30-10 40 20 70 10s20-40 50-30c20 10 10 40 40 40v40c-40 10-60-20-90 0s-40 30-70 10Z" fill="#7ad36a" ${st(4)}/></g>
+<path d="M200 260C320 210 420 170 560 135" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 20" stroke-linecap="round" opacity=".8"/>
+<g transform="translate(640 115) rotate(70) scale(1.4)"><path d="M0-56C22-40 26-6 20 26H-20C-26-6-22-40 0-56Z" fill="#fffdf7" ${st(5)}/><circle cx="0" cy="-14" r="11" fill="#7fd3ff" ${st(4)}/><path d="M-20 6L-38 34L-20 30ZM20 6L38 34L20 30Z" fill="#e8443a" ${st(4)}/></g>
+${label(560,300,'…it keeps going, and going…',26)}
+${star(720,50,16)}${star(380,70,12)}`)}
+
+function scPiano(){return svg(`<rect width="800" height="360" fill="#e7f3ff"/><path d="M0 290H800V360H0Z" fill="#c9e7a8" ${st(5)}/>
+<g transform="translate(170 150)"><ellipse rx="56" ry="68" fill="#ff8fc5" ${st(5)}/><path d="M-8 68l8 12l8-12Z" fill="#ff8fc5" ${st(3)}/><path d="M0 80c-12 40 16 60 0 110" fill="none" ${st(3)}/><ellipse cx="-20" cy="-22" rx="10" ry="20" fill="#fff" opacity=".6"/></g>
+${arrow(60,150,100,150,'#ffd23f',7)}${label(170,40,'easy!',28,'#ffd23f')}
+<g transform="translate(560 290)"><rect x="-120" y="-190" width="240" height="190" rx="30" fill="#6b4a3a" ${st(6)}/><rect x="-120" y="-120" width="240" height="40" fill="#fffdf7" ${st(5)}/>
+${[-90,-60,-30,0,30,60,90].map(x=>`<rect x="${x-6}" y="-120" width="12" height="24" rx="3" fill="#3a2414"/>`).join('')}
+<rect x="-110" y="-4" width="30" height="16" rx="6" fill="#6b4a3a" ${st(4)}/><rect x="80" y="-4" width="30" height="16" rx="6" fill="#6b4a3a" ${st(4)}/></g>
+${psi(375,220,1,22)}${arrow(270,120,360,120,'#e8443a',11)}${label(560,40,'hard!',28,'#ffb3c0')}
+<path d="M380 120c-6-10 4-14 0-24M410 112c-6-10 4-14 0-24" fill="none" stroke="#7fd0ff" stroke-width="5" stroke-linecap="round"/>`)}
+
+function scFridge(){return svg(`${kitchen(270)}${win(400,110,.75)}${fridge(680,270,250)}
+${mum(110,355,.78,{book:false})}${cup(172,205)}
+${psi(500,232,1.1,18)}
+${arrow(550,165,590,165,'#ffd23f',9)}${arrow(600,130,535,130,'#e8443a',9)}
+${label(260,40,'Push! …push back!',28,'#fff4c0')}`)}
+
+function scJump(){return svg(`<rect width="800" height="360" fill="#cdeeff"/>
+<circle cx="110" cy="70" r="40" fill="#ffe066" ${st(4)}/>
+<path d="M-40 360C-40 260 840 260 840 360Z" fill="#7ad36a" ${st(6)}/>
+${psi(400,150,.9,-6)}
+<path d="M350 240q25 14 50 0q25 14 50 0" fill="none" stroke="#3a2414" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+${arrow(500,230,500,120,'#ffd23f',9)}${arrow(300,280,300,340,'#e8443a',9)}
+${label(650,175,'Earth pushes me up!',26,'#ffd23f')}${label(160,240,'I push Earth down',26,'#ffb3c0')}`)}
+
+function scBed(){let s='';for(let i=0;i<26;i++){s+=star(40+(i*157)%720,24+(i*61)%160,4+(i%3)*3,'#fff4c0')}
+return svg(`<rect width="800" height="360" fill="#2e2470"/>${s}
+<path d="M640 50a50 50 0 1 0 40 80a40 40 0 1 1-40-80Z" fill="#fff4c0" ${st(4)}/>
+<rect x="110" y="150" width="40" height="190" rx="18" fill="#c48a52" ${st(5)}/><rect x="650" y="190" width="40" height="150" rx="18" fill="#c48a52" ${st(5)}/>
+<rect x="120" y="240" width="560" height="80" rx="34" fill="#8f7ad6" ${st(6)}/>
+<rect x="165" y="190" width="150" height="66" rx="33" fill="#fffdf7" ${st(5)}/>
+<g transform="translate(250 195) rotate(-80) scale(.8)">${psiKidSVG()}</g>
+<path d="M290 226C360 196 560 196 650 226V274H290Z" fill="#ff9ec2" ${st(5)}/>
+${[260,400,540].map(x=>arrow(x,350,x,326,'#ffd23f',6)).join('')}
+${label(400,80,'Goodnight, little wave',30,'#fff4c0')}`)}
+
+function scCover(){return `<svg class="ill" viewBox="0 0 800 800">${PSI_DEFS}
+<defs><linearGradient id="cvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a4bb8"/><stop offset=".55" stop-color="#7fc6ff"/><stop offset="1" stop-color="#d6f6ff"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#cvSky)"/>
+${[[90,70,10],[700,90,13],[620,40,8],[180,150,7],[740,210,9]].map(a=>star(...a)).join('')}
+<g transform="translate(400 58)"><rect x="-250" y="-28" width="500" height="52" rx="26" fill="#ffd23f" ${st(5)}/><text y="12" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="30" fill="${K}">Psi’s Big Questions · Book 1</text></g>
+<text x="400" y="175" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="96" fill="#fffdf7" stroke="${K}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">Everyday</text>
+<text x="400" y="268" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="96" fill="#fffdf7" stroke="${K}" stroke-width="14" paint-order="stroke" stroke-linejoin="round">Physics</text>
+<text x="400" y="318" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="28" fill="${K}">Seven bedtime science stories</text>
+<path d="M-20 640C200 600 400 620 820 600V820H-20Z" fill="#9be38a" ${st(6)}/>
+<g transform="translate(690 470) rotate(30) scale(1.15)"><path d="M0-56C22-40 26-6 20 26H-20C-26-6-22-40 0-56Z" fill="#fffdf7" ${st(5)}/><circle cx="0" cy="-14" r="11" fill="#7fd3ff" ${st(4)}/><path d="M-20 6L-38 34L-20 30ZM20 6L38 34L20 30Z" fill="#e8443a" ${st(4)}/><path d="M-12 30Q0 62 12 30Z" fill="#ffb03a" ${st(4)}/></g>
+<g transform="translate(110 420)"><ellipse cx="0" cy="0" rx="44" ry="54" fill="#ff8fc5" ${st(5)}/><path d="M-6 54l6 10l6-10Z" fill="#ff8fc5" ${st(3)}/><path d="M0 64c-10 30 14 50-4 90" fill="none" ${st(3)}/><ellipse cx="-16" cy="-18" rx="8" ry="16" fill="#fff" opacity=".6"/></g>
+${mum(230,700,.95)}
+${basket(560,700,1.05)}${lines(410,600,3,60,26)}
+${psi(380,615,1.15,14)}
+<g transform="translate(400 755)"><rect x="-200" y="-30" width="400" height="56" rx="28" fill="#fffdf7" ${st(4)}/><text y="9" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">by Your Pen Name</text></g>
+</svg>`}
+
+function scCar(){const H=300;return `<svg class="ill" viewBox="0 0 800 ${H}">
+<rect width="800" height="${H}" fill="#eef8ff"/>
+${[['#c9a47a','floor',150],['#ff9ec2','carpet',400],['#d7dde6','foil',650]].map(([c,t,x])=>`<g transform="translate(${x} 0)">
+<path d="M-110 120L40 220H-110Z" fill="#7fd0ff" ${st(5)}/><rect x="-110" y="220" width="220" height="40" rx="12" fill="${c}" ${st(5)}/>
+<g transform="translate(${t==='carpet'?10:t==='foil'?70:50} 205)"><rect x="-26" y="-16" width="52" height="22" rx="10" fill="#e8443a" ${st(4)}/><circle cx="-14" cy="8" r="8" fill="#3a2414"/><circle cx="14" cy="8" r="8" fill="#3a2414"/></g>
+${label(0,282,t,22)}</g>`).join('')}
+${label(400,50,'Where does the car roll furthest?',26,'#ffd23f')}</svg>`}
+
+function colour(svg){return svg.replace('class="ill"','class="line"').replace(/fill="(?!none|#3a2414|#120a06)[^"]*"/g,'fill="#fff"').replace(/opacity="[^"]*"/g,'').replace(/stroke="#(?!3a2414)[0-9a-fA-F]{3,6}"/g,'stroke="#3a2414"')}
+
+function bubble(x,y,t,w,tail){return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-34" width="${w}" height="68" rx="34" fill="#fffdf7" ${st(5)}/><path d="M${tail} 30l${tail<0?-16:16} 34l${tail<0?30:-30}-30" fill="#fffdf7" ${st(5)}/><rect x="${-w/2+6}" y="-28" width="${w-12}" height="52" rx="26" fill="#fffdf7"/><text y="10" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">${t}</text></g>`}
+function scSwap(){return svg(`<rect width="800" height="340" fill="#f3ecff"/><path d="M0 300H800V340H0Z" fill="#d9c8ff" ${st(5)}/>
+${mum(200,345,.68,{book:false})}${psi(560,235,1.05,-6)}
+${bubble(200,50,'Is the basket tired?',330,-40)}${bubble(620,50,'No! It’s friction!',290,-60)}`,340)}
+function scSlip(){return svg(`${kitchen(230,340)}${win(110,100,.7)}
+<path d="M0 230H800V340H0Z" fill="#cfefff" opacity=".55"/>
+${[160,330,520,690].map(x=>`<path d="M${x} 270q20-8 40 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`).join('')}
+${psi(430,200,1,-28)}${lines(330,170,3,70,24)}
+<g transform="translate(640 110) rotate(25)"><path d="M-46 0H46Q40 40 0 44Q-40 40-46 0Z" fill="#ff9ec2" ${st(5)}/><circle cx="-18" cy="-8" r="9" fill="#ffd23f" ${st(3)}/><circle cx="8" cy="-12" r="9" fill="#ffd23f" ${st(3)}/><circle cx="26" cy="-6" r="8" fill="#ffd23f" ${st(3)}/></g>
+<g transform="translate(250 70) rotate(-40)"><ellipse cx="0" cy="-30" rx="14" ry="20" fill="#d7dde6" ${st(4)}/><rect x="-5" y="-12" width="10" height="60" rx="5" fill="#d7dde6" ${st(4)}/></g>
+<path d="M560 150q40-50 80-40" fill="none" stroke="#3a2414" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"/>
+${label(650,300,'Wheeee!',30,'#ffd23f')}`,340)}
+
+/* ===== shared extras ===== */
+const T=(x,y,t,fs=26,a='middle',fill=K)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="${fs}" fill="${fill}">${t}</text>`;
+const sky=(c1='#bfe8ff',c2='#e9f7ff')=>`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="800" height="360" fill="url(#skyg)"/>`;
+const sun=(x,y,r=34)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffe066" ${st(4)}/>`;
+const grass=(y=280)=>`<path d="M0 ${y}C200 ${y-14} 600 ${y+12} 800 ${y-4}V360H0Z" fill="#9be38a" ${st(5)}/>`;
+const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0V-80h20V0Z" fill="#a8743f" ${st(4)}/><path d="M0-200C70-200 90-130 60-90C90-60 50-20 0-30C-50-20-90-60-60-90C-90-130-70-200 0-200Z" fill="#5fbf4a" ${st(4)}/></g>`;
+const cloud=(x,y,s=1,f='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-60 20C-90 20-90-20-58-20C-56-50-10-56 0-30C10-60 60-56 60-20C92-20 92 20 60 20Z" fill="${f}" ${st(4)}/></g>`;
+const panel=(x,y,w,h,fill='#fffdf7')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="${fill}" ${st(5)}/>`;
+const bulb=(x,y,on=true,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${on?`<circle r="58" fill="#fff3a0" opacity=".7"/>`:''}<path d="M-26 8C-44-10-40-52 0-54C40-52 44-10 26 8V22H-26Z" fill="${on?'#ffe066':'#e8eef4'}" ${st(4)}/><rect x="-24" y="22" width="48" height="22" rx="6" fill="#9aa0aa" ${st(4)}/><path d="M-12 8V-14l12 10 12-10V8" fill="none" stroke="${on?'#e8443a':'#9aa0aa'}" stroke-width="4" stroke-linejoin="round"/></g>`;
+const battery=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-26" width="110" height="52" rx="12" fill="#2f9e5b" ${st(4)}/><rect x="-60" y="-26" width="40" height="52" rx="12" fill="#3a2414"/><rect x="50" y="-12" width="12" height="24" rx="4" fill="#d7dde6" ${st(3)}/>${T(18,12,'+',28,'middle','#fff')}</g>`;
+const torch=(x,y,rot=0,s=1,beam=false)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${beam?`<path d="M40-20L300-120V120L40 20Z" fill="#fff3a0" opacity=".6"/>`:''}<rect x="-70" y="-18" width="90" height="36" rx="10" fill="#e8443a" ${st(4)}/><path d="M20-26H44V26H20Z" fill="#ffd23f" ${st(4)}/><rect x="-40" y="-26" width="16" height="10" rx="3" fill="#3a2414"/></g>`;
+const duck=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-50 0C-56-30-30-40 0-34C10-60 50-60 54-30C58-14 44-6 30-8C40 10 20 26-10 26C-40 26-50 14-50 0Z" fill="#ffd23f" ${st(4)}/><path d="M54-32L76-26L54-18Z" fill="#ff9a3c" ${st(3)}/><circle cx="36" cy="-36" r="5" fill="#3a2414"/></g>`;
+const water=(y,c='#7fd0ff')=>`<path d="M0 ${y}q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0V360H0Z" fill="${c}" opacity=".85" ${st(4)}/>`;
+const bathtub=(inner)=>`<rect width="800" height="360" fill="#e9f6ff"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*100} 0V170" stroke="#cfe7f7" stroke-width="3"/>`).join('')}<path d="M0 85H800" stroke="#cfe7f7" stroke-width="3"/>
+<path d="M60 170H740V280Q740 340 680 340H120Q60 340 60 280Z" fill="#fffdf7" ${st(6)}/><clipPath id="tubc"><path d="M74 184H726V280Q726 326 680 326H120Q74 326 74 280Z"/></clipPath><g clip-path="url(#tubc)">${inner}</g><path d="M40 170H760" ${st(10)}/>`;
+const spoon=(x,y,rot=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><ellipse cx="0" cy="-30" rx="14" ry="20" fill="#d7dde6" ${st(4)}/><rect x="-5" y="-12" width="10" height="60" rx="5" fill="#d7dde6" ${st(4)}/></g>`;
+const particle=(x,y,f='#7fd0ff',r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${st(3)}/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff" opacity=".7"/>`;
+function bedScene(label,extra=''){let s='';for(let i=0;i<26;i++){s+=star(40+(i*157)%720,24+(i*61)%160,4+(i%3)*3,'#fff4c0')}
+return svg(`<rect width="800" height="360" fill="#2e2470"/>${s}${extra}
+<path d="M640 50a50 50 0 1 0 40 80a40 40 0 1 1-40-80Z" fill="#fff4c0" ${st(4)}/>
+<rect x="110" y="150" width="40" height="190" rx="18" fill="#c48a52" ${st(5)}/><rect x="650" y="190" width="40" height="150" rx="18" fill="#c48a52" ${st(5)}/>
+<rect x="120" y="240" width="560" height="80" rx="34" fill="#8f7ad6" ${st(6)}/>
+<rect x="165" y="190" width="150" height="66" rx="33" fill="#fffdf7" ${st(5)}/>
+<g transform="translate(250 195) rotate(-80) scale(.8)">${psiKidSVG()}</g>
+<path d="M290 226C360 196 560 196 650 226V274H290Z" fill="#ff9ec2" ${st(5)}/>
+${label?label:''}`)}
+const gn=(t='Goodnight, little wave')=>label(400,80,t,30,'#fff4c0');
+
+/* ===== Book 2: levers ===== */
+function seesaw(tilt,pivotX,mumLeft){/* tilt deg, plank centred on pivot */
+  const pl=`<g transform="translate(${pivotX} 262) rotate(${tilt})"><rect x="-300" y="-12" width="600" height="24" rx="10" fill="#c98f55" ${st(5)}/></g>`;
+  return `<path d="M${pivotX-44} 300L${pivotX} 258L${pivotX+44} 300Z" fill="#e8443a" ${st(5)}/>${pl}`}
+function scSeesaw1(){const a=-14*Math.PI/180;const lx=400-260*Math.cos(a),ly=262-260*Math.sin(a),rx=400+260*Math.cos(a),ry=262+260*Math.sin(a);
+ return svg(`${sky()}${sun(90,60)}${tree(700,300,.8)}${grass(292)}${seesaw(-14,400)}
+ ${mum(lx,ly+12,.5,{book:false})}${psi(rx,ry-62,.62,8)}${label(590,60,'Too heavy!',28,'#ffb3c0')}`)}
+function scSeesaw2(){const piv=560,a=-12*Math.PI/180,py=240;
+ return svg(`${sky()}${sun(90,60)}${tree(120,300,.7)}${grass(292)}
+ <path d="M${piv-50} 300L${piv} ${py-4}L${piv+50} 300Z" fill="#e8443a" ${st(5)}/>
+ <g transform="translate(${piv} ${py}) rotate(-12)"><rect x="-300" y="-12" width="410" height="24" rx="10" fill="#c98f55" ${st(5)}/></g>
+ ${mum(piv+95*Math.cos(a),py+95*Math.sin(a)-6,.42,{book:false})}
+ ${psi(piv-280*Math.cos(a),py-280*Math.sin(a)-62,.6,-6)}${label(330,60,'I LIFTED YOU!',30,'#ffd23f')}
+ ${T(piv,330,'pivot',22)}`)}
+function scArchimedes(){let s='';for(let i=0;i<50;i++){s+=`<circle cx="${(i*137)%800}" cy="${(i*89)%360}" r="${1.5+(i%3)}" fill="#fff" opacity=".7"/>`}
+ return svg(`<rect width="800" height="360" fill="#241c66"/>${s}
+ <g transform="rotate(-8 400 220)"><rect x="80" y="210" width="640" height="18" rx="8" fill="#c98f55" ${st(5)}/></g>
+ <path d="M170 262L200 222L230 262Z" fill="#ffd23f" ${st(4)}/>
+ <g transform="translate(120 160)"><circle r="70" fill="#4fb0ee" ${st(5)}/><path d="M-50-30c20-8 30 14 50 6s14-28 36-20c14 8 6 28 28 28v28c-28 8-42-14-62 0s-28 20-50 6Z" fill="#7ad36a" ${st(3)}/></g>
+ ${psi(690,120,.55,10)}${arrow(690,170,690,210,'#e8443a',8)}
+ ${label(420,60,'Give me a place to stand…',26,'#fff4c0')}`)}
+function scRamp(){return svg(`${sky()}${grass(292)}
+ <g transform="translate(600 0)"><path d="M0 300V140L90 90L180 140V300Z" fill="#c98f55" ${st(5)}/><rect x="60" y="190" width="70" height="110" rx="8" fill="#7a5233" ${st(4)}/></g>
+ <path d="M300 300L660 210V226L300 312Z" fill="#a8743f" ${st(5)}/>
+ <g transform="translate(470 228) rotate(-14)"><path d="M-30-10h60l-8 50h-44Z" fill="#d86b3a" ${st(4)}/><path d="M-20-10c-14-30 10-50 20-28c10-22 34-2 20 28Z" fill="#5cb548" ${st(3)}/></g>
+ ${psi(380,236,.7,-22)}${arrow(330,150,430,125,'#ffd23f',8)}${label(220,60,'A ramp: gentle, but longer',26)}`)}
+function scPulley(){return svg(`${sky()}${grass(300)}
+ <rect x="80" y="30" width="640" height="22" rx="8" fill="#a8743f" ${st(5)}/>
+ <g transform="translate(400 90)"><circle r="40" fill="#d7dde6" ${st(5)}/><circle r="10" fill="#7a7f8a" ${st(3)}/></g>
+ <path d="M400 52V60" ${st(6)}/>
+ <path d="M362 90V250M438 90V160" stroke="#c98f55" stroke-width="7"/>
+ <g transform="translate(438 190)"><path d="M-34-30H34L26 34H-26Z" fill="#7fd0ff" ${st(5)}/><path d="M-34-30Q0-64 34-30" fill="none" ${st(4)}/></g>
+ ${psi(330,260,.7,0)}${arrow(560,240,560,170,'#ffd23f',9)}${arrow(250,180,250,240,'#e8443a',9)}
+ ${T(600,280,'bucket up',24)}${T(190,290,'pull down',24)}${label(400,330,'A pulley',26)}`,360)}
+
+/* ===== Book 3: electricity ===== */
+function scTorch(){return svg(`${kitchen(270)}${win(620,110,.75)}
+ ${psi(330,200,1.05,-8)}${torch(480,170,-20,1.1)}
+ ${T(530,100,'z z z',34)}${label(250,50,'Wake up, torch!',28,'#ffd23f')}`)}
+function scCircuit(on=true,gap=false){return svg(`<rect width="800" height="360" fill="#fff9e6"/>
+ <rect x="80" y="40" width="640" height="290" rx="20" fill="#fffdf7" ${st(5)} transform="rotate(-2 400 185)"/>
+ <path d="M200 270H600V120H200" fill="none" stroke="#3a2414" stroke-width="10" stroke-linejoin="round"/>
+ ${gap?`<rect x="380" y="100" width="80" height="40" fill="#fffdf7"/><g transform="translate(380 120) rotate(${gap==='open'?-50:0})"><rect x="0" y="-6" width="80" height="12" rx="5" fill="#e8443a" ${st(3)}/></g><circle cx="380" cy="120" r="9" fill="#3a2414"/><circle cx="460" cy="120" r="9" fill="#3a2414"/>`:''}
+ ${battery(200,195,1)}${bulb(600,190,on,.9)}
+ ${on?[[250,270],[330,270],[410,270],[490,270],[600,250],[520,120],[290,120]].map(([x,y])=>particle(x,y,'#ffd23f',11)).join(''):''}
+ ${on?arrow(300,300,420,300,'#2f7fd6',6):''}
+ ${label(400,345,gap==='open'?'Bridge up: parade stops':gap?'Bridge down: parade marches':'A full loop is a circuit',24)}`)}
+function scConductors(){const it=[['spoon',1],['coin',1],['eraser',0],['peg',0]];return svg(`<rect width="800" height="360" fill="#fff9e6"/>
+ ${it.map(([n,on],i)=>{const x=110+i*195;return `<g>${bulb(x,110,!!on,.75)}<rect x="${x-70}" y="190" width="140" height="110" rx="20" fill="${on?'#eaffd0':'#ffe4e4'}" ${st(4)}/>${
+  n==='spoon'?spoon(x,250,90,.9):n==='coin'?`<circle cx="${x}" cy="245" r="30" fill="#ffd23f" ${st(4)}/>${T(x,255,'1',26)}`:n==='eraser'?`<rect x="${x-40}" y="225" width="80" height="40" rx="8" fill="#ff9ec2" ${st(4)}/>`:`<rect x="${x-50}" y="235" width="100" height="18" rx="6" fill="#c98f55" ${st(4)}/>`
+ }${T(x,330,n,24)}</g>`}).join('')}
+ ${T(205,30,'conductors',24,'middle','#2f9e5b')}${T(595,30,'insulators',24,'middle','#e8443a')}`)}
+function scVolta(){return svg(`<rect width="800" height="360" fill="#f3ecff"/>
+ <g transform="translate(270 300)">${Array.from({length:9},(_,i)=>`<ellipse cx="0" cy="${-i*26}" rx="80" ry="16" fill="${['#d98c5f','#c9ccd3','#f6e7b8'][i%3]}" ${st(4)}/>`).join('')}</g>
+ ${T(270,60,"Volta's pile, 1800",28)}
+ ${[['#d98c5f','copper'],['#c9ccd3','zinc'],['#f6e7b8','salty cloth']].map(([c,t],i)=>`<circle cx="480" cy="${150+i*55}" r="18" fill="${c}" ${st(4)}/>${T(510,160+i*55,t,26,'start')}`).join('')}`)}
+function scSocket(){return svg(`${kitchen(280)}
+ <g transform="translate(560 150)"><rect x="-70" y="-70" width="140" height="140" rx="24" fill="#fffdf7" ${st(5)}/><circle cx="-24" cy="0" r="10" fill="#3a2414"/><circle cx="24" cy="0" r="10" fill="#3a2414"/>
+ <circle r="100" fill="none" stroke="#e8443a" stroke-width="16"/><path d="M-70-70L70 70" stroke="#e8443a" stroke-width="16" stroke-linecap="round"/></g>
+ ${mum(230,350,.75,{book:false})}${label(250,40,'Never touch!',30,'#ffb3c0')}`)}
+
+/* ===== Book 4: light and shadow ===== */
+function scShadow1(){return svg(`${sky('#ffd9a8','#fff3d9')}${sun(80,250,40)}${grass(250)}
+ <ellipse cx="560" cy="300" rx="230" ry="26" fill="#3a2f5a" opacity=".55"/>
+ ${psi(300,190,.9,0)}${label(560,60,'Who is following me?',28,'#ffd23f')}`)}
+function scShadowFace(){return svg(`${sky('#ffd9a8','#fff3d9')}${grass(250)}${sun(740,60)}
+ ${psi(260,170,1,0)}<g transform="translate(540 190) scale(1.05)"><path d="M-58 8C-62-40-30-64 0-64C30-64 62-40 58 8C56 38 50 58 42 72H-42C-50 58-56 38-58 8Z" fill="#3a2f5a" opacity=".75"/><path d="M0-62C-6-86 12-102 24-90" fill="none" stroke="#3a2f5a" stroke-width="12" stroke-linecap="round" opacity=".75"/></g>
+ ${label(400,50,"It can't copy my face!",28,'#ffd23f')}`)}
+function scTorchShadow(){return svg(`<rect width="800" height="360" fill="#3d3458"/>
+ ${panel(20,20,370,320,'#fff3d9')}${panel(410,20,370,320,'#fff3d9')}
+ <path d="M60 300V60" stroke="#cbb79a" stroke-width="4"/>
+ ${torch(330,200,180,.7,true)}${psi(230,200,.45)}<ellipse cx="90" cy="200" rx="30" ry="40" fill="#3a2f5a" opacity=".8"/>
+ ${torch(720,200,180,.7,true)}${psi(560,200,.45)}<ellipse cx="470" cy="190" rx="50" ry="110" fill="#3a2f5a" opacity=".8"/>
+ ${T(205,330,'far: small',24)}${T(595,330,"close: GIANT!",24)}`)}
+function scSunHeight(){return svg(`<rect width="800" height="360" fill="#e9f7ff"/>
+ ${panel(20,20,370,320,'#ffe7c7')}${panel(410,20,370,320,'#d9f2ff')}
+ ${sun(60,210,26)}<path d="M20 270H390" ${st(5)}/>${psi(150,220,.4)}<ellipse cx="270" cy="270" rx="110" ry="10" fill="#3a2f5a" opacity=".6"/>
+ ${sun(595,70,26)}<path d="M410 270H780" ${st(5)}/>${psi(595,220,.4)}<ellipse cx="595" cy="272" rx="30" ry="8" fill="#3a2f5a" opacity=".6"/>
+ ${T(205,320,'morning: long',24)}${T(595,320,'lunchtime: short',24)}`)}
+function scMirror(){return svg(`<rect width="800" height="360" fill="#f3ecff"/>
+ ${panel(20,20,370,320)}${panel(410,20,370,320)}
+ <rect x="300" y="50" width="40" height="250" rx="10" fill="#cfefff" ${st(4)}/>
+ ${arrow(60,90,290,180,'#ffd23f',7)}${arrow(290,180,60,270,'#ffd23f',7)}
+ <rect x="690" y="50" width="40" height="250" rx="6" fill="#d9b48a" ${st(4)}/>${[60,90,120].map(r=>'').join('')}
+ ${arrow(450,180,680,180,'#ffd23f',7)}${[[600,80],[560,280],[520,130],[540,230]].map(([x,y])=>arrow(680,180,x,y,'#ffb03a',5)).join('')}
+ ${T(180,330,'smooth mirror',24)}${T(570,330,'rough wall',24)}`)}
+function scCamera(){return svg(`<rect width="800" height="360" fill="#e9f7ff"/>${grass(300)}${sun(80,60)}
+ ${tree(140,300,.9)}
+ <rect x="330" y="60" width="440" height="250" rx="20" fill="#3d3458" ${st(6)}/><circle cx="330" cy="200" r="8" fill="#fff3a0"/>
+ <path d="M150 110L330 200L700 270M150 290L330 200L700 130" stroke="#fff3a0" stroke-width="3" stroke-dasharray="8 10" fill="none"/>
+ <g transform="translate(690 160) scale(.5) rotate(180)"><path d="M-10 0V-80h20V0Z" fill="#a8743f" ${st(6)}/><path d="M0-200C70-200 90-130 60-90C90-60 50-20 0-30C-50-20-90-60-60-90C-90-130-70-200 0-200Z" fill="#5fbf4a" ${st(6)}/></g>
+ ${T(550,50,'camera obscura',26)}`)}
+function scShadowRabbit(){return bedScene(gn(),`<g transform="translate(460 120)"><path d="M-40 40C-60 0-30-20 0 0C10-50 30-60 30-10C50-60 70-50 50 0C70 10 70 40 40 50Z" fill="#4a3f8a"/></g><circle cx="700" cy="240" r="14" fill="#fff3a0"/>`)}
+
+/* ===== Book 5: states of matter ===== */
+function scPuddle(){return svg(`${sky()}${sun(700,70)}<rect x="0" y="230" width="800" height="130" fill="#f4f8ff"/><path d="M0 230H800" ${st(5)}/>
+ <ellipse cx="480" cy="290" rx="170" ry="36" fill="#9ed8ff" ${st(5)}/>
+ <path d="M470 280l70-14l-66 22Z" fill="#ff9a3c" ${st(3)}/><g transform="translate(400 260) rotate(-12)"><rect x="-34" y="-16" width="68" height="16" rx="4" fill="#3a2414"/><rect x="-22" y="-52" width="44" height="40" rx="6" fill="#3a2414"/></g>
+ ${psi(200,200,1,0)}${label(560,60,'Where is my snowman?!',28,'#ffb3c0')}`)}
+function scParticles(kind){const pts=[];let s='';
+ if(kind==='solid'){for(let r=0;r<4;r++)for(let c=0;c<6;c++){pts.push([250+c*60,90+r*60])}
+  s+=pts.map(([x,y])=>`<path d="M${x} ${y}h60M${x} ${y}v60" stroke="#3a2414" stroke-width="4"/>`).join('');s+=pts.map(([x,y])=>particle(x,y,'#bfe8ff',20)).join('')}
+ else if(kind==='liquid'){s+=`<path d="M170 160C170 330 630 330 630 160" fill="#d9f2ff" ${st(5)}/>`;[[260,200],[320,230],[380,190],[440,240],[500,205],[300,270],[380,280],[460,280],[540,250],[350,225],[420,215],[560,195]].forEach(([x,y],i)=>{s+=particle(x,y,'#7fd0ff',19)+`<path d="M${x+22} ${y}q8-6 16 0" fill="none" ${st(3)} opacity=".5"/>`})}
+ else{[[200,90],[330,60],[470,110],[600,70],[260,200],[420,190],[560,230],[680,170],[140,250],[360,280]].forEach(([x,y])=>{s+=particle(x,y,'#fffdf7',17)+arrow(x+20,y+20,x+50,y+50,'#ffb03a',4)})}
+ const lab={solid:'Solid: cold particles holding hands',liquid:'Liquid: sliding around',gas:'Gas: flying free!'}[kind];
+ return svg(`<rect width="800" height="360" fill="${kind==='solid'?'#e9f6ff':kind==='liquid'?'#eaf7ff':'#fff4e6'}"/>${s}${label(400,345,lab,26)}`)}
+function scFreeze(){return svg(`<rect width="800" height="360" fill="#e9f6ff"/>
+ <rect x="80" y="40" width="300" height="290" rx="24" fill="#fffdf7" ${st(5)}/><rect x="100" y="60" width="260" height="250" rx="14" fill="#d9f2ff" ${st(4)}/>
+ <g transform="translate(230 200)">${[0,1,2,3,4,5].map(i=>`<rect x="${(i%3)*70-100}" y="${Math.floor(i/3)*70-60}" width="60" height="60" rx="12" fill="#bfe8ff" ${st(4)}/>`).join('')}</g>
+ <g transform="translate(600 170)">${[0,60,120].map(a=>`<path d="M0-90V90" ${st(10)} transform="rotate(${a})"/><path d="M0-90V90" stroke="#bfe8ff" stroke-width="5" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}</g>
+ ${label(600,320,'Below 0 °C: freeze!',28,'#d9f2ff')}`)}
+function scKettle(){return svg(`${kitchen(280)}
+ <g transform="translate(400 270)"><path d="M-90 0C-100-90-60-130 0-130C60-130 100-90 90 0Z" fill="#e8443a" ${st(5)}/><path d="M80-70C130-80 150-110 160-130" fill="none" ${st(14)}/><path d="M-60-130Q0-170 60-130" fill="none" ${st(8)}/><rect x="-100" y="0" width="200" height="18" rx="8" fill="#3a2414"/></g>
+ ${cloud(600,90,.9)}${cloud(500,60,.6)}${[[560,150],[620,120],[680,140]].map(([x,y])=>particle(x,y,'#fffdf7',10)).join('')}
+ ${label(200,60,'100 °C: steam!',28,'#ffd23f')}`)}
+function scCelsius(){const th=(x,flip)=>`<g transform="translate(${x} 190) ${flip?'rotate(180)':''}"><rect x="-20" y="-140" width="40" height="250" rx="20" fill="#fffdf7" ${st(5)}/><circle cy="120" r="34" fill="#e8443a" ${st(5)}/><rect x="-8" y="-40" width="16" height="160" rx="8" fill="#e8443a"/></g>`;
+ return svg(`<rect width="800" height="360" fill="#fff9e6"/>${th(250,false)}${th(560,true)}
+ ${T(220,90,'boil 100',24,'end')}${T(220,300,'freeze 0',24,'end')}${T(600,90,'0 boil?!',24,'start')}${T(600,300,'100 freeze?!',24,'start')}
+ ${label(400,30,'Celsius, 1742: first upside down!',24,'#ffd23f')}`)}
+function scWaterCycle(){return svg(`${sky()}${grass(300)}
+ ${cloud(400,80,1.1)}<g transform="translate(160 230)"><circle cy="20" r="46" fill="#fffdf7" ${st(4)}/><circle cy="-50" r="32" fill="#fffdf7" ${st(4)}/><path d="M0-48l22 4-22 6Z" fill="#ff9a3c" ${st(2)}/></g>
+ <ellipse cx="640" cy="300" rx="90" ry="20" fill="#9ed8ff" ${st(4)}/>
+ ${arrow(320,110,200,170,'#2f7fd6',7)}${arrow(220,290,560,300,'#ffb03a',7)}${arrow(650,260,500,120,'#e8443a',7)}
+ ${T(220,120,'snow',24)}${T(400,330,'melt',24)}${T(640,180,'steam',24)}`)}
+
+/* ===== Book 6: floating ===== */
+function scBath1(){return svg(bathtub(`${water(220)}${duck(300,215,1)}<g transform="translate(500 212)"><path d="M-60 0H60L40 30H-40Z" fill="#e8443a" ${st(4)}/><path d="M0 0V-70L40-20Z" fill="#fffdf7" ${st(4)}/></g>${spoon(620,300,80,.9)}`)+`${label(400,60,'Is the spoon sad?',28,'#ffd23f')}`)}
+function scPushUp(){return svg(`<rect width="800" height="360" fill="#e9f6ff"/>${water(200)}${duck(400,195,1.6)}
+ ${arrow(400,320,400,240,'#2f7fd6',10)}${arrow(400,80,400,140,'#e8443a',10)}
+ ${T(520,300,'water pushes up',26,'start')}${T(520,100,'weight pulls down',26,'start')}`)}
+function scDensity(){const box=(x,f,n,lab)=>`<g>${panel(x,40,300,240,'#fffdf7')}${Array.from({length:n},(_,i)=>particle(x+40+(i%6)*44,80+Math.floor(i/6)*40,f,15)).join('')}${T(x+150,320,lab,26)}</g>`;
+ return svg(`<rect width="800" height="360" fill="#f3ecff"/>${box(60,'#9aa0aa',30,'spoon: packed tight')}${box(440,'#ffd23f',6,'duck: mostly air')}`)}
+function scClay(){return svg(`<rect width="800" height="360" fill="#e9f6ff"/>
+ <rect x="20" y="40" width="370" height="290" rx="24" fill="#fffdf7" ${st(5)}/><rect x="410" y="40" width="370" height="290" rx="24" fill="#fffdf7" ${st(5)}/>
+ <path d="M30 170H380V320H30Z" fill="#9ed8ff" opacity=".8"/><circle cx="205" cy="295" r="26" fill="#ff8fc5" ${st(4)}/>${arrow(205,190,205,250,'#e8443a',6)}
+ <path d="M420 170H770V320H420Z" fill="#9ed8ff" opacity=".8"/><path d="M520 150Q595 210 670 150Z" fill="#ff8fc5" ${st(4)}/>
+ ${T(205,90,'ball: sinks',26)}${T(595,90,'bowl: floats!',26)}`)}
+function scShip(){return svg(`${sky()}${water(250,'#4fb0ee')}
+ <g transform="translate(400 250)"><path d="M-260-30H260L200 50H-200Z" fill="#3a4a7a" ${st(6)}/><rect x="-150" y="-110" width="220" height="80" rx="10" fill="#fffdf7" ${st(5)}/><rect x="90" y="-150" width="40" height="120" fill="#e8443a" ${st(5)}/>
+ <path d="M-230-10H230" stroke="#fff" stroke-width="4" stroke-dasharray="20 14"/></g>
+ ${label(400,50,'A giant metal bowl full of air',26,'#ffd23f')}`)}
+function scEureka(){return svg(bathtub(`${water(230)}`)+`${psi(400,120,1,-10)}${label(400,40,'EUREKA!',34,'#ffd23f')}
+ <g transform="translate(560 140)"><rect x="-30" y="-60" width="70" height="120" rx="10" fill="#ff9ec2" ${st(5)} transform="rotate(12)"/></g>
+ ${[[250,100],[540,90],[300,40],[520,200]].map(([x,y])=>`<path d="M${x} ${y}c-8 10 8 14 0 24" fill="none" stroke="#2f7fd6" stroke-width="5" stroke-linecap="round"/>`).join('')}`)}
+function scDuvet(){return bedScene(gn(),`${duck(600,300,.6)}`)}
+
+/* ===== Book 7: air pressure ===== */
+function scStraw(){return svg(`${kitchen(280)}${win(140,110,.75)}
+ <g transform="translate(520 230)"><path d="M-50-80H50L40 60H-40Z" fill="#fff3d9" ${st(5)}/><path d="M-46-30H46L40 60H-40Z" fill="#ffb03a"/><path d="M20-140L0 40" stroke="#e8443a" stroke-width="14" stroke-linecap="round"/></g>
+ ${psi(360,140,1,14)}${label(560,40,"I'm so strong!",28,'#ffd23f')}`)}
+function scAirOcean(){return svg(`<defs><linearGradient id="ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a8a"/><stop offset="1" stop-color="#bfe8ff"/></linearGradient></defs><rect width="800" height="360" fill="url(#ao)"/>${grass(300)}
+ ${psi(400,220,.9)}${[[400,80,400,130],[250,200,320,220],[550,200,480,220],[300,100,350,150],[500,100,450,150]].map(a=>arrow(...a,'#ffd23f',7)).join('')}
+ ${label(400,40,'An invisible ocean of air',28,'#fff4c0')}`)}
+function scStrawDiagram(){return svg(`<rect width="800" height="360" fill="#fff9e6"/>
+ <g transform="translate(400 200)"><path d="M-130-120H130L110 130H-110Z" fill="#fffdf7" ${st(6)}/><path d="M-120 -20H120L110 130H-110Z" fill="#ffb03a"/><rect x="-18" y="-190" width="36" height="300" rx="10" fill="#ffe0e0" ${st(4)}/><rect x="-10" y="-140" width="20" height="250" fill="#ffb03a"/></g>
+ ${[-90,-60,60,90].map(dx=>arrow(400+dx,90,400+dx,170,'#2f7fd6',6)).join('')}${arrow(440,240,440,110,'#e8443a',5)}
+ ${T(560,120,'air pushes down',24,'start')}${T(560,170,'juice goes up!',24,'start')}`)}
+function scTorricelli(){return svg(`<rect width="800" height="360" fill="#f3ecff"/>
+ <path d="M220 330H580V270C580 250 560 240 540 240H260C240 240 220 250 220 270Z" fill="#c9ccd3" ${st(5)}/>
+ <rect x="380" y="20" width="40" height="290" rx="14" fill="#fffdf7" ${st(5)}/><rect x="388" y="120" width="24" height="190" fill="#a9b0bc"/>
+ ${[260,320,480,540].map(x=>arrow(x,160,x,230,'#2f7fd6',6)).join('')}${T(600,120,'it stops here!',24,'start')}<path d="M590 118H430" ${st(3)} stroke-dasharray="6 8"/>
+ ${label(400,350-10,'Torricelli, 1643: the first barometer',22)}`)}
+function scMountain(){return svg(`${sky()}<path d="M0 360L260 80L420 260L560 140L800 360Z" fill="#a8b8d8" ${st(5)}/><path d="M220 125L260 80L300 125L280 135Z" fill="#fff" ${st(3)}/>
+ <g transform="translate(560 230)"><path d="M-70-60Q0-110 70-60Q100 0 70 60Q0 100-70 60Q-100 0-70-60Z" fill="#ffd23f" ${st(5)}/>${T(0,10,'CRISPS',28)}</g>
+ ${psi(260,250,.7)}${label(560,60,'Puffed up like a pillow!',26,'#fff4c0')}`)}
+function scBreath(){return bedScene(gn(),`${[[480,200],[520,170],[560,150]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${8+i*4}" fill="none" stroke="#bfe8ff" stroke-width="4" opacity=".7"/>`).join('')}`)}
+
+/* ===== covers ===== */
+function coverArt(n){return {1:`${basket(560,700,1.05)}${lines(410,600,3,60,26)}${psi(380,615,1.15,14)}${mum(200,700,.95)}`,
+ 2:`<path d="M300 690L400 610L500 690Z" fill="#e8443a" ${st(5)}/><g transform="translate(400 616) rotate(12)"><rect x="-330" y="-14" width="660" height="28" rx="12" fill="#c98f55" ${st(5)}/></g>${psi(110,520,1,-8)}${mum(670,700,.6,{book:false})}`,
+ 3:`${bulb(560,520,true,2.2)}${psi(260,600,1.15)}`,
+ 4:`${psi(260,600,1.1)}<ellipse cx="560" cy="690" rx="230" ry="26" fill="#3a2f5a" opacity=".5"/>${torch(650,520,200,1.3,false)}`,
+ 5:`<g transform="translate(570 620)"><circle cy="40" r="90" fill="#fffdf7" ${st(5)}/><circle cy="-90" r="60" fill="#fffdf7" ${st(5)}/><path d="M0-90l40 8-40 10Z" fill="#ff9a3c" ${st(3)}/><circle cx="-20" cy="-104" r="6" fill="#3a2414"/><circle cx="18" cy="-104" r="6" fill="#3a2414"/></g>${psi(250,610,1.1)}`,
+ 6:`<path d="M-20 640q50-14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0V820H-20Z" fill="#7fd0ff" ${st(5)}/>${duck(560,630,2)}${psi(250,590,1.1)}`,
+ 7:`<g transform="translate(570 560)"><path d="M-60-90H60L48 100H-48Z" fill="#fff3d9" ${st(5)}/><path d="M-56-20H56L48 100H-48Z" fill="#ffb03a"/><path d="M20-170L0 80" stroke="#e8443a" stroke-width="16" stroke-linecap="round"/></g>${psi(270,600,1.15,10)}`}[n]}
+function scCoverBook(n,title,c1,c2){const words=title.replace('Psi and the ','').split(' ');let lines2=[];let cur='';words.forEach(w=>{if((cur+' '+w).trim().length>13){lines2.push(cur.trim());cur=w}else cur+=' '+w});lines2.push(cur.trim());
+ return `<svg class="ill" viewBox="0 0 800 800">${PSI_DEFS}<defs><linearGradient id="cv${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+ <rect width="800" height="800" fill="url(#cv${n})"/>${[[90,70,10],[700,90,13],[620,40,8],[740,210,9]].map(a=>star(...a)).join('')}
+ ${(()=>{const tg=(typeof SERIES!=='undefined')?SERIES.tag(n):'Psi’s Big Questions · Book '+n;const w=Math.max(460,tg.length*15.6+40);return `<g transform="translate(400 52)"><rect x="${-w/2}" y="-26" width="${w}" height="52" rx="26" fill="#ffd23f" ${st(5)}/><text y="11" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">${tg}</text></g>`})()}
+ <text x="400" y="128" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="40" fill="#fffdf7" stroke="${K}" stroke-width="8" paint-order="stroke">Psi and the</text>
+ ${lines2.map((l,i)=>`<text x="400" y="${(lines2.length>2?195:205)+i*(lines2.length>2?70:82)}" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="${lines2.length>2?70:84}" fill="#fffdf7" stroke="${K}" stroke-width="13" paint-order="stroke" stroke-linejoin="round">${l}</text>`).join('')}
+ <path d="M-20 650C200 615 400 635 820 615V820H-20Z" fill="#9be38a" ${st(6)}/>
+ ${(typeof SERIES!=='undefined'&&typeof mCoverArt==='function')?mCoverArt(n):coverArt(n)}
+ <g transform="translate(400 755)"><rect x="-190" y="-30" width="380" height="56" rx="28" fill="#fffdf7" ${st(4)}/><text y="9" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-weight="800" font-size="28" fill="${K}">by Tilly Harpwood</text></g></svg>`}
+function scEverydayLevers(){return svg(`<rect width="800" height="310" fill="#fff9e6"/>
+ ${panel(30,40,230,250)}${panel(285,40,230,250)}${panel(540,40,230,250)}
+ <g transform="translate(145 160)"><circle cx="-30" cy="50" r="22" fill="none" stroke="#e8443a" stroke-width="10"/><circle cx="30" cy="50" r="22" fill="none" stroke="#e8443a" stroke-width="10"/><path d="M-18 30L40-80M18 30L-40-80" stroke="#9aa0aa" stroke-width="12" stroke-linecap="round"/><circle cy="-8" r="6" fill="#3a2414"/></g>
+ <g transform="translate(400 170) rotate(-30)"><rect x="-80" y="-12" width="150" height="24" rx="12" fill="#2f7fd6" ${st(4)}/><circle cx="80" cy="0" r="26" fill="none" stroke="#9aa0aa" stroke-width="10"/></g>
+ <g transform="translate(655 190)"><path d="M-70-30H40L20 30H-50Z" fill="#2f9e5b" ${st(4)}/><circle cx="-40" cy="50" r="24" fill="#3a2414"/><path d="M40-30L90 10" ${st(10)}/></g>
+ ${T(145,280,'scissors',24)}${T(400,280,'bottle opener',24)}${T(655,280,'wheelbarrow',24)}${label(400,30,'Levers are everywhere!',26,'#ffd23f')}`,310)}
+function scSkyHelps(){return svg(`<defs><linearGradient id="ao2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8ff"/><stop offset="1" stop-color="#ffe9c6"/></linearGradient></defs><rect width="800" height="360" fill="url(#ao2)"/>
+ <g transform="translate(520 260)"><path d="M-50-80H50L40 60H-40Z" fill="#fff3d9" ${st(5)}/><path d="M-46-30H46L40 60H-40Z" fill="#ffb03a"/><path d="M20-140L0 40" stroke="#e8443a" stroke-width="14" stroke-linecap="round"/></g>
+ ${psi(360,170,1,14)}${[420,520,620].map(x=>arrow(x,40,x,110,'#2f7fd6',7)).join('')}${label(200,50,'The whole sky helps!',26,'#fff4c0')}`)}
+
+function scSwapQ(q,a){return svg(`<rect width="800" height="340" fill="#f3ecff"/><path d="M0 300H800V340H0Z" fill="#d9c8ff" ${st(5)}/>
+${mum(200,345,.68,{book:false})}${psi(560,235,1.05,-6)}${bubble(200,50,q,Math.max(260,q.length*15+40),-40)}${bubble(600,50,a,Math.max(240,a.length*15+40),-40)}`,340)}
+function tryLever(){return svg(`<rect width="800" height="300" fill="#eef8ff"/><rect x="80" y="230" width="640" height="20" rx="8" fill="#c98f55" ${st(4)}/>
+<g transform="rotate(-6 400 200)"><rect x="120" y="190" width="560" height="22" rx="6" fill="#ffd23f" ${st(4)}/>${[0,1,2,3,4,5,6,7,8,9,10].map(i=>`<path d="M${140+i*52} 190v10" ${st(2)}/>`).join('')}</g>
+<circle cx="300" cy="222" r="14" fill="#e8443a" ${st(4)}/>${[0,1,2].map(i=>`<ellipse cx="190" cy="${170-i*12}" rx="30" ry="8" fill="#ffb03a" ${st(3)}/>`).join('')}<ellipse cx="620" cy="160" rx="30" ry="8" fill="#ffb03a" ${st(3)}/>
+${T(300,280,'pencil = pivot',22)}${label(400,40,'Can 1 coin lift 3?',26,'#ffd23f')}`,300)}
+function trySwitch(){const sw=(x,on,t)=>`<g transform="translate(${x} 160)"><rect x="-60" y="-80" width="120" height="160" rx="20" fill="#fffdf7" ${st(5)}/><rect x="-24" y="${on?-50:0}" width="48" height="50" rx="10" fill="${on?'#2f9e5b':'#e8443a'}" ${st(4)}/>${T(0,120,t,22)}</g>`;
+return svg(`<rect width="800" height="300" fill="#fff9e6"/>${sw(180,true,'ON: bridge down')}${sw(420,false,'OFF: bridge up')}${bulb(640,150,true,1)}${label(400,30,'Switch detective',26,'#ffd23f')}`,300)}
+function tryShadowChalk(){return svg(`<rect width="800" height="300" fill="#e3e1dc"/>${sun(80,60,30)}
+${psi(260,150,.7)}<ellipse cx="480" cy="235" rx="180" ry="20" fill="#3a2f5a" opacity=".5"/><path d="M310 235H660" stroke="#fff" stroke-width="5" stroke-dasharray="14 10"/>
+<g transform="translate(700 210) rotate(30)"><rect x="-8" y="-40" width="16" height="70" rx="6" fill="#fffdf7" ${st(3)}/></g>${label(450,40,'Chalk round your shadow!',26,'#ffd23f')}`,300)}
+function tryIce(){const pl=(x,t,c)=>`<g transform="translate(${x} 180)"><ellipse rx="100" ry="30" fill="#fffdf7" ${st(4)}/><rect x="-26" y="-44" width="52" height="44" rx="10" fill="#bfe8ff" ${st(4)}/>${T(0,90,t,22)}</g>`;
+return svg(`<rect width="800" height="300" fill="#eef8ff"/>${pl(150,'sunny window')}${pl(400,'kitchen table')}${pl(650,'fridge')}${label(400,40,'The great ice race',26,'#ffd23f')}`,300)}
+function tryBoat(){return svg(`<rect width="800" height="300" fill="#eef8ff"/>${water(170)}<path d="M300 160Q400 230 500 160Z" fill="#ff8fc5" ${st(4)}/>${[0,1,2].map(i=>`<ellipse cx="${370+i*30}" cy="170" rx="16" ry="6" fill="#ffd23f" ${st(3)}/>`).join('')}${label(400,40,'How many coins can it carry?',26,'#ffd23f')}`,300)}
+function tryCard(){return svg(`<rect width="800" height="300" fill="#eef8ff"/><g transform="translate(400 150)"><path d="M-70 70H70L60-80H-60Z" fill="#cfefff" ${st(5)} transform="rotate(180)"/><path d="M-60 80H60L50-40H-50Z" fill="#7fd0ff" opacity=".8" transform="rotate(180)"/><rect x="-90" y="68" width="180" height="12" rx="4" fill="#ffd23f" ${st(4)}/></g>
+${[300,500].map(x=>arrow(x,280,x,235,'#2f7fd6',6)).join('')}${label(400,30,'Upside down, and no splash!',26,'#ffd23f')}`,300)}
+function tryCar(){return scCar()}
+
+const STORIES=[{"t": "Psi and the Push of the World", "p": ["The next morning, Psi found her mother’s laundry basket in the middle of the kitchen floor. She gave it a tiny push. It slid a little way and stopped. She gave it a big push. It slid further, wobbled, and stopped again.", "“Mummy,” Psi said, frowning at the basket, “why does everything stop? Is the basket tired?”", "Her mother laughed and put down her tea. “Ah, my little mover, the basket isn’t tired at all. Something is pulling on it the whole time it slides. Rub your hands together, quickly.”", "Psi rubbed her wavy hands until they felt warm. “They’re getting hot!”", "“That’s friction,” her mother said. “When two surfaces rub, they grab at each other with millions of tiny bumps. Friction slows the basket down and turns its movement into a little bit of heat.”", "Psi looked at the floor suspiciously. “So if there were no floor to rub against, the basket would never stop?”", "“Exactly! A long time ago, Isaac Newton wrote it down as his First Law of Motion: something moving keeps moving in a straight line, at the same speed, until a force changes it. Out in space, where there’s almost nothing to rub against, a spacecraft can coast for years after one push.”", "“And what makes it start moving?”", "“A force: a push or a pull. Newton’s Second Law says that the bigger the push, the faster things speed up, and the heavier the thing, the harder it is to get going. That’s why it’s easy to push a balloon and hard to push a piano.”", "Psi tried to push the fridge. Nothing happened. “The fridge is pushing back!”", "“It is,” her mother grinned. “That’s Newton’s Third Law. Whenever you push something, it pushes back on you just as hard. When you jump, you push the Earth down, and the Earth pushes you up.”", "Psi jumped as high as she could. “Did I move the Earth, Mummy?”", "“By a tiny, tiny amount, smaller than an atom. But yes!”", "That night, Psi lay in bed and felt the mattress pushing gently up against her, exactly as hard as she pushed down. Everything in the house was quietly balanced.", "“Goodnight, friction. Goodnight, Newton’s laws,” Psi whispered.", "And from every gentle push and pull in the Universe, the Universe whispered back: Goodnight, little wave."]}, {"t": "", "p": []}, {"t": "", "p": []}, {"t": "", "p": []}, {"t": "", "p": []}, {"t": "", "p": []}, {"t": "", "p": []}];
+const BOOKS=[
+{n:1,c:['#6a4bb8','#d6f6ff'],pages:[[scKitchen,[0]],[scHands,[1,2,3]],[scBumps,[4,5],[4]],[scSpace,[6],[6]],[scPiano,[7,8],[8]],[scFridge,[9,10],[10]],[scJump,[11,12],[],"Psi really did move the Earth, but only by far less than the width of one atom, because the Earth is so enormously heavy."],[()=>scBed(),[13,14,15]]],
+ talk:['Is the basket tired?','No! It’s friction!','“Why does the basket stop? Is it tired?”','“Is the fridge angry? Did I break the Earth?”'],
+ whatif:['What if there were no friction?','“One morning, all the friction in the house disappeared…” What happens when Psi walks to breakfast? Can she hold her spoon?','something <b>pushed back</b>','three','Without friction, your feet would slide and you could not walk at all. Shoes, spoons and even knots all need friction!',scSlip],
+ tryit:['the friction race','a toy car, a big book, a tray or board, a rug, and some kitchen foil',['Lean the board on the book to make a ramp.','Let the car roll down onto the bare floor. Mark where it stops.','Now try the rug at the bottom, then smooth foil. Let go from the same spot each time.','Which surface has the most tiny bumps? That one has the most friction, so the car stops soonest.'],'Ask a grown-up to help you set up the ramp.',tryCar],
+ words:[['Friction','The rubbing force between two surfaces. It slows moving things down and makes a little heat.'],['Force','A push or a pull. Forces make things start, stop, speed up, slow down or change direction.'],['Newton’s First Law','A moving thing keeps going straight at the same speed until a force changes it.'],['Newton’s Second Law','The bigger the push, the faster something speeds up. Heavier things need a bigger push.'],['Newton’s Third Law','When you push something, it pushes back on you just as hard.']],
+ fridge:['We saw friction when…'],scientist:['Isaac Newton','England, 1600s','He described how pushes and pulls make things move, in three laws we still use today to send rockets into space.']},
+{n:2,c:['#3f9e8a','#e6fff5'],pages:[[scSeesaw1,[0,1]],[scSeesaw2,[2,3,4]],[scArchimedes,[5,6],[5]],[scEverydayLevers,[7,8,9]],[scRamp,[10],[10]],[scPulley,[11,12],[12]],[()=>bedScene(gn()),[13,14,15]]],
+ talk:['Mummy is too heavy!','Move the pivot!','“Mummy is too heavy for the seesaw. How can a little wave lift her?”','“Can I lift a car? Can I lift the house?”'],
+ whatif:['What if you had a lever as long as a street?','What would you lift first? Take turns: the grown-up says something heavy, the child says where to put the pivot.','a <b>simple machine</b>','three (a lever, a ramp and a pulley)','Every simple machine is a fair trade: you push more gently, but for a longer way.',()=>scArchimedes()],
+ tryit:['the coin lever','a ruler, a pencil and four coins',['Lay the pencil on the table and balance the ruler on top of it.','Put three coins on one end of the ruler and one coin on the other end.','Slide the ruler so the pencil (the pivot) is closer to the three coins.','Can one coin lift three? Where does the pivot need to be?'],'Coins are small: keep them away from little brothers and sisters.',tryLever],
+ words:[['Lever','A bar that turns on a point. It helps a small push lift a big load.'],['Pivot','The point a lever turns on, like the middle of a seesaw.'],['Ramp','A slope. You push more gently, but for a longer way.'],['Pulley','A wheel with a rope. Pulling down can lift something up.'],['Work','What you do when a push moves something. Machines never give you free work.']],
+ fridge:['We found a lever at home:'],scientist:['Archimedes','Sicily, over 2,000 years ago','He worked out the rule for levers and also discovered why things float.']},
+{n:3,c:['#2f4fa8','#fff3c4'],pages:[[scTorch,[0,1]],[()=>scCircuit(true),[2,3],[3]],[()=>scCircuit(true,'closed'),[4,5],[5]],[()=>scCircuit(false,'open'),[6,7,8],[7]],[scConductors,[9,10],[10]],[scVolta,[11,12],[12]],[scSocket,[13,14]],[()=>bedScene(gn()),[15,16,17]]],
+ talk:['Is my torch asleep?','The circuit is broken!','“Why won’t my torch wake up? Is it sleepy?”','“Do the electrons have a band? Where do they go at night?”'],
+ whatif:['What if every switch in the house disappeared?','Tell the story together: what would happen to the lights, the oven and the TV? How would you turn anything off?','something let the <b>parade march</b> through','two (and two that stopped it)','Metals are conductors. Rubber, plastic and wood are insulators, which is why wires wear plastic coats.',()=>scConductors()],
+ tryit:['the switch detective','your eyes, your hands and a grown-up',['Walk round your home and find five switches.','Click a lamp switch on and off. Can you hear the little bridge?','For each switch, say: is the bridge down (on) or up (off)?','Count how many switches are for lights and how many are for other things.'],'Never touch plugs, sockets or wires. Only grown-ups plug things in.',trySwitch],
+ words:[['Electron','A tiny particle. A moving parade of electrons is electricity.'],['Circuit','A full loop that electricity can travel round.'],['Switch','A little bridge that opens or closes a circuit.'],['Conductor','A material that lets electricity through, like metal.'],['Insulator','A material that stops electricity, like rubber, plastic or wood.'],['Volt','A measure of how hard a battery pushes.']],
+ fridge:['Switches we found at home:'],scientist:['Alessandro Volta','Italy, 1800','He built the first battery from a stack of metal discs and salty cloth. Volts are named after him.']},
+{n:4,c:['#e07b3a','#fff3d9'],pages:[[scShadow1,[0,1]],[scShadowFace,[2,3],[2]],[scTorchShadow,[4,5]],[scSunHeight,[6],[6]],[scMirror,[7,8],[8]],[scCamera,[9,10],[10]],[scShadowRabbit,[11,12,13]]],
+ talk:['Who is copying me?','Your shadow!','“Who is that dark wave copying me? Why can’t it copy my face?”','“Can my shadow go to school without me?”'],
+ whatif:['What if your shadow could go on adventures?','Take turns: where would it go while you sleep? What could it do, and what could it never do, because it is only an outline?','light was <b>blocked or bounced</b>','three (a shadow, a mirror and a wall)','Light travels in straight lines. It cannot bend round you, so it leaves a dark shape behind you.',()=>scMirror()],
+ tryit:['the shadow clock','a sunny day, some chalk and a grown-up',['In the morning, stand in the same spot outside. Ask a grown-up to draw round your shadow with chalk.','Do it again at lunchtime, then in the afternoon.','Which shadow is the longest? Which is the shortest?','Can you tell the time from your shadow?'],'Never look straight at the Sun, not even for a second.',tryShadowChalk],
+ words:[['Shadow','A dark shape left where something blocks the light.'],['Light ray','A straight line that light travels along.'],['Reflection','Light bouncing off something, like a ball bouncing off a wall.'],['Mirror','A very smooth surface that bounces light back neatly.'],['Camera obscura','A dark room with a tiny hole that makes an upside-down picture of the outside.']],
+ fridge:['Our shadow was longest when…'],scientist:['Ibn al-Haytham','Cairo, about 1,000 years ago','He studied light in a dark room and showed that we see because light travels into our eyes.']},
+{n:5,c:['#5a8fd6','#f4f8ff'],pages:[[scPuddle,[0,1]],[()=>scParticles('solid'),[2,3],[2]],[()=>scParticles('liquid'),[4,5],[4]],[scFreeze,[6],[6]],[scKettle,[7],[7]],[scCelsius,[8,9],[9]],[scWaterCycle,[10,11]],[()=>bedScene(gn(),cloud(520,120,.7,'#6a5fb0')),[12,13,14]]],
+ talk:['Who stole my snowman?','Nobody! He melted!','“Who stole my snowman and left a puddle?”','“Can puddles turn into clouds? Can clouds turn into snowmen?”'],
+ whatif:['What if water could never melt?','Take turns: what would happen to the sea, to drinks, to rain and to baths? Would that be fun, or a problem?','water was a <b>solid, a liquid or a gas</b>','three (snow, a puddle and steam)','Melting and freezing can go both ways: the same water can be ice, water or steam.',()=>scWaterCycle()],
+ tryit:['the great ice race','three ice cubes and three small plates',['Put one ice cube on each plate.','Put one plate by a sunny window, one on the kitchen table and one in the fridge.','Guess which cube will melt first, then check every ten minutes.','Which one won? Why do you think it was the fastest?'],'Steam from a kettle is very hot. Only grown-ups use the kettle.',tryIce],
+ words:[['Solid','Particles hold hands tightly, so it keeps its shape, like ice.'],['Liquid','Particles slide around, so it takes the shape of its container, like water.'],['Gas','Particles fly off on their own, like steam.'],['Melting','Turning from a solid into a liquid.'],['Freezing','Turning from a liquid into a solid.'],['Celsius','A temperature scale: water freezes at 0 and boils at 100.']],
+ fridge:['Today water was a…'],scientist:['Anders Celsius','Sweden, 1742','He made the temperature scale we use today, though he first had it upside down!']},
+{n:6,c:['#2f8fe0','#e6f8ff'],pages:[[scBath1,[0,1]],[scPushUp,[2,3],[2]],[scDensity,[4,5],[4]],[scClay,[6,7]],[scShip,[8,9],[8]],[scEureka,[10,11],[10]],[scDuvet,[12,13,14]]],
+ talk:['Is the spoon sad?','No! It’s denser!','“Why did the spoon sink? Is it sad?”','“Will a big ship sink because it is so heavy?”'],
+ whatif:['What if everything in your bath floated?','Take turns: the soap, the sponge, the spoon, even you! What would bath time be like?','something <b>floated or sank</b>','four (a duck, a boat, a spoon and a ball of clay)','It is not about size. It is about how heavy something is for its size, and its shape.',()=>scClay()],
+ tryit:['the clay boat challenge','modelling clay, a bowl of water and some coins',['Roll the clay into a ball and drop it in. Does it sink?','Now flatten it into a little boat shape.','Float your boat and add coins one by one.','How many coins can it carry before it sinks?'],'Always have a grown-up nearby when you play with water.',tryBoat],
+ words:[['Float','To stay on top of water.'],['Sink','To go down to the bottom.'],['Density','How heavy something is for its size.'],['Upthrust','The push of water upwards on anything put into it.'],['Eureka','“I’ve found it!” in Greek.']],
+ fridge:['Things that floated in our bath:'],scientist:['Archimedes','Sicily, over 2,000 years ago','He found the rule for floating, and is said to have shouted “Eureka!”']},
+{n:7,c:['#4b5bc4','#e9f7ff'],pages:[[scStraw,[0,1]],[scAirOcean,[2,3,4],[4]],[scStrawDiagram,[5,6],[6]],[scSkyHelps,[7,8]],[scTorricelli,[9,10],[10]],[scMountain,[11],[11]],[scBreath,[12,13,14]]],
+ talk:['I’m so strong!','The air helps you!','“Am I pulling the juice up all by myself?”','“Why am I not squashed flat by all that air?”'],
+ whatif:['What if the air ocean disappeared?','Take turns: what would happen to balloons, kites, birds and straws? (Real science: we would have no air to breathe, so we are very lucky it is there!)','the air was <b>pushing</b>','three (a straw, a barometer and a crisp packet)','Air has weight and presses on everything, from every side, all the time.',()=>scAirOcean()],
+ tryit:['the magic card','a plastic cup, water and a piece of card',['Fill the cup right to the top with water.','Put the card on top, making sure there is no air bubble.','Hold the card and turn the cup upside down over the sink.','Gently let go of the card. Does the water stay in?'],'Do this over the sink or in the bath, with a grown-up.',tryCard],
+ words:[['Air pressure','The push of air on everything around us.'],['Atmosphere','The deep ocean of air around the Earth.'],['Barometer','A tool for measuring air pressure.'],['Balance','When two pushes are equal, so nothing moves.']],
+ fridge:['Air helped us today when…'],scientist:['Evangelista Torricelli','Italy, 1643','He made the first barometer with a glass tube and mercury.']}];
+
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true">'+PSI_DEFS+'</svg>');
+const $=id=>document.getElementById(id);
+$('face').innerHTML=psiKidSVG();
+let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+function speak(t,onend){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const en=voices.filter(v=>/en[-_]GB/i.test(v.lang));u.voice=en.find(v=>/female|libby|sonia|kate|serena|martha/i.test(v.name))||en[0]||null;u.lang='en-GB';u.rate=.92;u.pitch=1.05;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+let au=null;try{au=new Audio();au.preload='auto'}catch(e){}const VOICE={1:true};function clipFor(k){return VOICE[book]?`audio/p${String(k+1).padStart(2,'0')}.mp3`:null}function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}try{if(au){au.onended=au.onerror=null;au.pause()}}catch(e){}}function playClip(src,txt,onend){stopSpeech();if(!au)return speak(txt,onend);let done=false;const fb=()=>{if(done)return;done=true;au.onended=au.onerror=null;speak(txt,onend)};au.onended=()=>{if(done)return;done=true;au.onended=au.onerror=null;onend&&onend()};au.onerror=fb;try{au.src=src;const pr=au.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}
+function say(t){$('line').textContent=t;speak(t)}
+const stage=()=>$('stage'),ctl=()=>$('ctl');
+const btn=(id,t,cls='')=>`<button id="${id}" class="${cls}">${t}</button>`;
+const winBox=t=>`<div class="win">★ You did a real experiment!<span>${t} <b class="badge">★ Real Science</b></span></div>`;
+function pressGroup(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+function animate(dur,fn,end){let t0=null;const st2=ts=>{if(!t0)t0=ts;const u=Math.min(1,(ts-t0)/dur);fn(u);if(u<1)requestAnimationFrame(st2);else end&&end()};requestAnimationFrame(st2)}
+
+/* ===== 1 friction race ===== */
+function g1(){const SURF={floor:{n:'wooden floor',c:'#e8c79e',mu:.05},carpet:{n:'fluffy rug',c:'#ffb3d1',mu:.16},foil:{n:'shiny foil',c:'#dfe5ee',mu:.025}};
+ const res={};let guess=null,surf='floor',run=false;const R={x1:60,y1:120,x2:300,y2:300},F=300;
+ ctl().innerHTML=`<div class="row"><b>1. Guess:</b> which floor will win? ${Object.keys(SURF).map(k=>`<button class="g" data-s="${k}">${SURF[k].n}</button>`).join('')}</div>
+ <div class="row"><b>2. Pick a floor:</b> ${Object.keys(SURF).map(k=>`<button class="sf" data-s="${k}" style="background:${SURF[k].c}">${SURF[k].n}</button>`).join('')}</div>
+ <div class="row"><b>3.</b> ${btn('go','Let go!','go')} ${btn('again','Start again')}</div><div class="res" id="res"></div>`;
+ function car(x,y,a){$('car').setAttribute('transform',`translate(${x} ${y}) rotate(${a*57.3})`)}
+ function draw(){const S=SURF[surf];stage().innerHTML=`<rect width="800" height="380" fill="#ffe9c6"/>${win(640,110,.7)}<rect x="0" y="${F}" width="800" height="80" fill="#c9a47a"/><rect x="300" y="${F}" width="500" height="26" fill="${S.c}" ${st(4)}/>
+  <path d="M${R.x1-20} ${R.y1}L${R.x2} ${R.y2}L${R.x1-20} ${R.y2}Z" fill="#7fd0ff" ${st(5)}/><rect x="10" y="${R.y1}" width="40" height="${F-R.y1}" rx="6" fill="#e8443a" ${st(4)}/>
+  ${[400,500,600,700].map(x=>`<path d="M${x} ${F+30}v10" ${st(3)}/>${T(x,F+60,(x-300)/10+' cm',16)}`).join('')}
+  ${Object.entries(res).map(([k,x])=>`<g transform="translate(${x} ${F})"><path d="M0 0V-70" ${st(4)}/><path d="M0-70L36-58L0-46Z" fill="${SURF[k].c}" ${st(3)}/></g>`).join('')}
+  <g id="car"><rect x="-30" y="-24" width="60" height="22" rx="10" fill="#e8443a" ${st(4)}/><rect x="-14" y="-38" width="28" height="16" rx="6" fill="#bfe8ff" ${st(3)}/><circle cx="-16" cy="0" r="9" fill="#3a2414"/><circle cx="16" cy="0" r="9" fill="#3a2414"/></g>${psi(170,60,.55)}`;
+  car(R.x1+10,R.y1-8,Math.atan2(R.y2-R.y1,R.x2-R.x1))}
+ function results(){$('res').innerHTML=Object.keys(SURF).map(k=>`<div style="background:${SURF[k].c}">${SURF[k].n}<span>${res[k]!=null?Math.round((res[k]-300)/10)+' cm':'not tried yet'}</span></div>`).join('')}
+ document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{guess=b.dataset.s;pressGroup('.g',b);say(`You think the ${SURF[guess].n} will win. Let’s test it!`)});
+ document.querySelectorAll('.sf').forEach(b=>b.onclick=()=>{if(run)return;surf=b.dataset.s;pressGroup('.sf',b);draw()});
+ $('go').onclick=()=>{if(run)return;if(!guess){say('Make a guess first! Which floor do you think will win?');return}run=true;const S=SURF[surf],a=Math.atan2(R.y2-R.y1,R.x2-R.x1);
+  const d=4.41/(2*S.mu*9.8),stop=Math.min(760,300+440*d/9);say('Off it goes!');
+  animate(900,u=>car(R.x1+10+(R.x2-R.x1-10)*u*u,R.y1-8+(R.y2-R.y1+8)*u*u,a),()=>animate(600+(stop-300)*5.4,u=>car(R.x2+(stop-R.x2)*(1-(1-u)*(1-u)),F,0),()=>{
+   res[surf]=stop;run=false;draw();results();const cm=Math.round((stop-300)/10);
+   const L={floor:`The car rolled ${cm} centimetres on the wooden floor.`,carpet:`Only ${cm} centimetres! The fluffy rug grabbed the wheels with millions of tiny bumps.`,foil:`Wow, ${cm} centimetres! The shiny foil is so smooth, there was hardly any rubbing.`}[surf];
+   if(Object.keys(res).length<3)say(L+' Now try another floor!');else{const w=Object.entries(res).sort((a,b)=>b[1]-a[1])[0][0];say(L+` ${w===guess?'You guessed right!':'Your guess was different, and that is how scientists learn!'} The ${SURF[w].n} won, because it has the least friction.`);$('res').insertAdjacentHTML('beforeend',winBox('Guess, test, compare: that is how scientists work.'))}}))};
+ $('again').onclick=()=>{if(run)return;for(const k in res)delete res[k];guess=null;pressGroup('.g',null);draw();results();say('Let’s start again. Make a guess!')};
+ draw();results();say('Hello! Let’s find out where a toy car rolls furthest. First, make a guess!')}
+
+/* ===== 2 coin lever ===== */
+function g2(){let px=520,won=false,guess=null;
+ ctl().innerHTML=`<div class="row"><b>1. Guess:</b> where should the pivot go? <button class="g" data-s="near3">Near the 3 coins</button><button class="g" data-s="near1">Near the 1 coin</button></div>
+ <div class="row"><b>2. Slide the pencil (the pivot):</b></div><input type="range" id="pv" min="170" max="630" value="520" aria-label="Pivot position"><div class="res" id="res"></div>`;
+ function draw(){const tL=3*(px-140),tR=(660-px);const ang=Math.max(-9,Math.min(9,(tR-tL)/25));
+  stage().innerHTML=`<rect width="800" height="380" fill="#eef8ff"/><rect x="40" y="300" width="720" height="30" rx="10" fill="#c98f55" ${st(5)}/>
+  <circle cx="${px}" cy="286" r="14" fill="#ffd23f" ${st(4)}/>${T(px,350,'pivot',20)}
+  <g transform="rotate(${ang} ${px} 270)"><rect x="120" y="260" width="560" height="22" rx="6" fill="#ffd23f" ${st(4)}/>${[...Array(11)].map((_,i)=>`<path d="M${140+i*52} 260v10" ${st(2)}/>`).join('')}
+  ${[0,1,2].map(i=>`<ellipse cx="160" cy="${250-i*12}" rx="30" ry="8" fill="#ffb03a" ${st(3)}/>`).join('')}<ellipse cx="640" cy="250" rx="30" ry="8" fill="#ffb03a" ${st(3)}/></g>
+  ${psi(400,90,.6)}${label(400,30,'Can 1 coin lift 3?',24,'#ffd23f')}`;
+  if(ang>2&&!won){won=true;say(`Hooray! One coin lifted three! The pivot is close to the heavy coins, so the single coin has a long arm. ${guess==='near3'?'You guessed right!':''}`);
+   $('res').innerHTML=winBox('A long arm and a small push can lift a heavy load. That is a lever.')}}
+ document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{guess=b.dataset.s;pressGroup('.g',b);say('Good thinking! Now slide the pencil and find out.')});
+ $('pv').oninput=e=>{px=+e.target.value;draw()};draw();say('Three coins on one end, one coin on the other. Where should the pivot go so one coin can lift three?')}
+
+/* ===== 3 circuit / conductors ===== */
+function g3(){const IT=[['spoon','metal',1],['coin','metal',1],['key','metal',1],['foil','metal',1],['eraser','rubber',0],['peg','wood',0],['toy brick','plastic',0]];
+ const done={};let cur=null;
+ ctl().innerHTML=`<div class="row"><b>Put something in the gap:</b> ${IT.map(([n],i)=>`<button class="it" data-i="${i}">${n}</button>`).join('')}</div><div class="res" id="res"></div>`;
+ function itemSVG(i){const n=IT[i][0];return n==='spoon'?spoon(400,128,90,.8):n==='coin'?`<circle cx="400" cy="120" r="24" fill="#ffd23f" ${st(4)}/>`:n==='key'?`<g transform="translate(400 120)"><circle cx="-24" r="16" fill="none" stroke="#c9ccd3" stroke-width="10"/><rect x="-10" y="-5" width="44" height="10" fill="#c9ccd3" ${st(2)}/></g>`:n==='foil'?`<rect x="368" y="110" width="64" height="20" rx="4" fill="#dfe5ee" ${st(3)}/>`:n==='eraser'?`<rect x="370" y="104" width="60" height="32" rx="6" fill="#ff9ec2" ${st(4)}/>`:n==='peg'?`<rect x="360" y="112" width="80" height="16" rx="5" fill="#c98f55" ${st(4)}/>`:`<rect x="372" y="100" width="56" height="40" rx="6" fill="#2f7fd6" ${st(4)}/>`}
+ function draw(){const on=cur!=null&&IT[cur][2];stage().innerHTML=`<rect width="800" height="380" fill="#fff9e6"/>
+  <path d="M200 300H600V120H440M360 120H200V300" fill="none" stroke="#3a2414" stroke-width="10" stroke-linejoin="round"/><circle cx="360" cy="120" r="9" fill="#3a2414"/><circle cx="440" cy="120" r="9" fill="#3a2414"/>
+  ${battery(200,210,1)}${bulb(600,220,on,.9)}${cur!=null?itemSVG(cur):T(400,90,'gap',22)}
+  ${on?[[260,300],[360,300],[460,300],[600,170],[300,120]].map(([x,y])=>particle(x,y,'#ffd23f',10)).join(''):''}${psi(110,90,.55)}`}
+ function results(){const c=Object.keys(done).filter(i=>IT[i][2]).map(i=>IT[i][0]),n=Object.keys(done).filter(i=>!IT[i][2]).map(i=>IT[i][0]);
+  $('res').innerHTML=`<div style="background:#eaffd0">Conductors<span>${c.join(', ')||'…'}</span></div><div style="background:#ffe4e4">Insulators<span>${n.join(', ')||'…'}</span></div>`+(Object.keys(done).length===IT.length?winBox('Metals let the parade through. Rubber, wood and plastic stop it.'):'')}
+ document.querySelectorAll('.it').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;done[cur]=1;pressGroup('.it',b);draw();results();const [n,m,c]=IT[cur];
+  say(c?`The ${n} is made of ${m}. The bulb lights up! The parade marches through. It is a conductor.`:`The ${n} is made of ${m}. No light! The parade stops. It is an insulator.`);
+  if(Object.keys(done).length===IT.length)setTimeout(()=>say('You tested everything! Metals are conductors. Rubber, wood and plastic are insulators. That is why wires wear plastic coats.'),3500)});
+ draw();results();say('The circuit has a gap. Which things will let the electron parade march across? Try them all!')}
+
+/* ===== 4 shadow clock ===== */
+function g4(){let t=8;const found={};
+ ctl().innerHTML=`<div class="row"><b>Move the Sun through the day:</b> <span id="clock" style="font:800 20px 'Baloo 2'"></span></div><input type="range" id="tm" min="6" max="18" step=".25" value="8" aria-label="Time of day">
+ <div class="row"><b>Missions:</b> make the shadow the <u>shortest</u>, then the <u>longest</u>.</div><div class="res" id="res"></div>`;
+ function draw(){const k=(t-6)/12,sx=60+680*k,el=Math.sin(Math.PI*k),sy=300-230*el;const L=Math.min(330,70/Math.max(.12,Math.tan(el*1.2)));const dir=sx<400?1:-1;
+  const skyC=el<.35?'#ffd9a8':'#bfe8ff';
+  stage().innerHTML=`<rect width="800" height="380" fill="${skyC}"/>${sun(sx,sy,30)}<rect x="0" y="300" width="800" height="80" fill="#9be38a"/><path d="M0 300H800" ${st(5)}/>
+  <ellipse cx="${400+dir*L/2}" cy="306" rx="${Math.max(18,L/2)}" ry="12" fill="#3a2f5a" opacity=".55"/>${psi(400,238,.75)}`;
+  $('clock').textContent=`${Math.floor(t)}:${String(Math.round((t%1)*60)).padStart(2,'0')}`;
+  const tip=(c,s)=>`<div style="background:${c}">${s}</div>`;let r='';
+  if(Math.abs(t-12)<.3&&!found.s){found.s=1;say('Lunchtime! The Sun is high, so your shadow is short and tucked under you.')}
+  if((t<6.6||t>17.4)&&!found.l){found.l=1;say(`${t<12?'Early morning':'Evening'}! The Sun is low, so your shadow is long and stretchy.`)}
+  r+=tip(found.s?'#eaffd0':'#fff','Shortest: '+(found.s?'found at lunchtime':'…'))+tip(found.l?'#eaffd0':'#fff','Longest: '+(found.l?'found when the Sun is low':'…'));
+  if(found.s&&found.l)r+=winBox('Light travels in straight lines, so a low Sun makes long shadows and a high Sun makes short ones.');$('res').innerHTML=r}
+ $('tm').oninput=e=>{t=+e.target.value;draw()};draw();say('Move the Sun across the sky and watch Psi’s shadow. When is it shortest? When is it longest?')}
+
+/* ===== 5 ice race + states ===== */
+function g5(){const P=[['sunny window',1,'#ffe7c7'],['kitchen table',.45,'#eef8ff'],['fridge',.03,'#d9f2ff']];let guess=null,m=[1,1,1],run=false,T2=0;
+ ctl().innerHTML=`<div class="row"><b>1. Guess:</b> which ice cube melts first? ${P.map(([n],i)=>`<button class="g" data-i="${i}">${n}</button>`).join('')}</div>
+ <div class="row"><b>2.</b> ${btn('go','Start the race!','go')} ${btn('again','Start again')}</div>
+ <div class="row"><b>3. Bonus: change the temperature</b> <span id="tc" style="font:800 20px 'Baloo 2'"></span></div><input type="range" id="temp" min="-20" max="120" value="-5" aria-label="Temperature"><div class="res" id="res"></div>`;
+ let temp=-5;
+ function draw(){let s=`<rect width="800" height="380" fill="#fff9e6"/>`;P.forEach(([n,r,c],i)=>{const x=90+i*175,size=46*m[i];s+=`<rect x="${x-80}" y="40" width="160" height="200" rx="20" fill="${c}" ${st(4)}/><ellipse cx="${x}" cy="200" rx="${30+60*(1-m[i])}" ry="${8+10*(1-m[i])}" fill="#9ed8ff" opacity=".8"/><ellipse cx="${x}" cy="205" rx="70" ry="18" fill="none" ${st(4)}/>${m[i]>.02?`<rect x="${x-size/2}" y="${200-size}" width="${size}" height="${size}" rx="${8*m[i]+2}" fill="#bfe8ff" ${st(4)}/>`:''}${T(x,270,n,18)}`});
+  const state=temp<=0?'solid':temp<100?'liquid':'gas';let pts='';for(let i=0;i<14;i++){const gx=590+(i%4)*42,gy=80+Math.floor(i/4)*42;const j=state==='solid'?0:state==='liquid'?14:40;pts+=particle(gx+Math.sin(i*7+T2)*j,gy+Math.cos(i*5+T2)*j,state==='gas'?'#fffdf7':'#7fd0ff',12)}
+  s+=`<rect x="560" y="40" width="210" height="230" rx="20" fill="#fffdf7" ${st(4)}/>${pts}${T(665,300,state==='solid'?'ICE: solid':state==='liquid'?'WATER: liquid':'STEAM: gas',22)}${psi(500,330,.4)}`;
+  stage().innerHTML=s;$('tc').textContent=temp+' °C'}
+ document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{guess=+b.dataset.i;pressGroup('.g',b);say(`You think the one on the ${P[guess][0]} will melt first. Let’s race!`)});
+ $('go').onclick=()=>{if(run)return;if(guess==null){say('Make a guess first!');return}run=true;say('Three, two, one, melt!');
+  animate(7000,u=>{m=P.map(([,r])=>Math.max(0,1-u*r*1.05));draw()},()=>{run=false;say(`The sunny window won! ${guess===0?'You guessed right!':'Good try, scientists learn from every guess.'} The fridge cube is still frozen, because it is so cold in there.`);$('res').innerHTML=winBox('Warmth makes the tiny particles jiggle faster, until they let go of each other’s hands.')})};
+ $('again').onclick=()=>{if(run)return;m=[1,1,1];guess=null;pressGroup('.g',null);$('res').innerHTML='';draw();say('New ice cubes! Make a guess.')};
+ let lastS='solid';$('temp').oninput=e=>{temp=+e.target.value;const s=temp<=0?'solid':temp<100?'liquid':'gas';if(s!==lastS){lastS=s;say(s==='solid'?'Below zero: the particles hold hands. Ice!':s==='liquid'?'Above zero: they let go and slide around. Water!':'A hundred degrees: they fly away. Steam!')}draw()};
+ setInterval(()=>{if(document.getElementById('temp')){T2+=.25;draw()}},250);draw();say('Three ice cubes in three places. Which one will melt first? Make a guess!')}
+
+/* ===== 6 clay boat ===== */
+function g6(){let shape=0,coins=0,inWater=false,guess=null,sunk=false;
+ ctl().innerHTML=`<div class="row"><b>1. Shape the clay:</b> ball ↔ boat</div><input type="range" id="sh" min="0" max="100" value="0" aria-label="Clay shape">
+ <div class="row"><b>2. Guess:</b> how many coins will your boat carry? <button class="g" data-s="0">0</button><button class="g" data-s="3">1 to 5</button><button class="g" data-s="8">6 or more</button></div>
+ <div class="row"><b>3.</b> ${btn('put','Put it in the water','go')} ${btn('coin','Add a coin')} ${btn('again','Start again')}</div><div class="res" id="res"></div>`;
+ const cap=()=>Math.floor(shape/10);
+ function draw(y=0){const w=70+shape*1.3,d=60-shape*.35;const by=inWater?(sunk?300:200+coins*3):110;
+  const clay=shape<8?`<circle cx="400" cy="${by+y}" r="34" fill="#ff8fc5" ${st(4)}/>`:`<path d="M${400-w} ${by+y-10}Q400 ${by+y-10+d*2} ${400+w} ${by+y-10}Z" fill="#ff8fc5" ${st(4)}/>${[...Array(coins)].map((_,i)=>`<ellipse cx="${400-coins*9+i*18}" cy="${by+y-14-(i%2)*6}" rx="12" ry="5" fill="#ffd23f" ${st(2)}/>`).join('')}`;
+  stage().innerHTML=`<rect width="800" height="380" fill="#eef8ff"/><rect x="80" y="160" width="640" height="200" rx="10" fill="#7fd0ff" opacity=".85" ${st(5)}/>${clay}${psi(120,90,.55)}${T(650,60,'coins: '+coins,24)}`}
+ $('sh').oninput=e=>{if(inWater)return;shape=+e.target.value;draw();if(shape<8)say('A ball of clay.');else if(shape>90)say('A wide boat shape with lots of room for air!')};
+ document.querySelectorAll('.g').forEach(b=>b.onclick=()=>{guess=+b.dataset.s;pressGroup('.g',b);say('Let’s test your guess!')});
+ $('put').onclick=()=>{if(inWater)return;inWater=true;if(shape<8){sunk=true;draw();say('Plop! The ball sank. The clay is heavier than the same amount of water.')}else{draw();say('It floats! The boat shape pushes lots of water out of the way. Now add coins one by one.')}};
+ $('coin').onclick=()=>{if(!inWater||sunk)return;coins++;if(coins>cap()){sunk=true;draw();say(`Glug! It sank with ${coins} coins. Your boat carried ${coins-1}. ${guess!=null&&((guess===0&&coins-1===0)||(guess===3&&coins-1>=1&&coins-1<=5)||(guess===8&&coins-1>=6))?'Just as you guessed!':'Try a wider shape!'}`);$('res').innerHTML=winBox('The same clay can sink or float. Shape changes how much water it pushes away.')}else{draw();say(`${coins} ${coins===1?'coin':'coins'} and still floating!`)}};
+ $('again').onclick=()=>{shape=0;coins=0;inWater=false;sunk=false;guess=null;$('sh').value=0;pressGroup('.g',null);$('res').innerHTML='';draw();say('New clay! Shape it, then guess.')};
+ draw();say('This is a ball of clay. Will it float? Shape it with the slider, make a guess, then put it in the water.')}
+
+/* ===== 7 magic card + mountain ===== */
+function g7(){let s={full:false,card:false,flip:false,let:false,splash:false},alt=0;
+ ctl().innerHTML=`<div class="row"><b>The magic card:</b> ${btn('fill','1. Fill the cup')} ${btn('card','2. Add the card')} ${btn('flip','3. Turn it upside down')} ${btn('let','4. Let go of the card')} ${btn('again','Start again')}</div>
+ <div class="row"><b>Bonus: drive up the mountain</b> <span id="al" style="font:800 20px 'Baloo 2'"></span></div><input type="range" id="alt" min="0" max="3000" step="50" value="0" aria-label="Height"><div class="res" id="res"></div>`;
+ function draw(){const P=Math.exp(-alt/8400),k=Math.cbrt(1/P);const cup=s.flip?'rotate(180 200 200)':'';
+  stage().innerHTML=`<rect width="800" height="380" fill="#eef8ff"/><rect x="40" y="320" width="340" height="40" rx="8" fill="#d7dde6" ${st(4)}/>${T(210,348,'sink',18)}
+  <g transform="${cup}"><path d="M140 120H260L245 280H155Z" fill="#cfefff" opacity=".8" ${st(5)}/>${s.full&&!s.splash?`<path d="M144 130H256L245 280H155Z" fill="#7fd0ff"/>`:''}${s.card&&!s.splash?`<rect x="125" y="108" width="150" height="12" rx="4" fill="#ffd23f" ${st(3)}/>`:''}</g>
+  ${s.splash?`<ellipse cx="210" cy="318" rx="140" ry="16" fill="#7fd0ff" ${st(3)}/>`:''}${s.flip&&s.card&&!s.splash?[160,260].map(x=>arrow(x,330,x,300,'#2f7fd6',6)).join(''):''}
+  <path d="M420 360L560 ${360-alt/12}L700 360Z" fill="#a8b8d8" ${st(4)}/><g transform="translate(560 ${300-alt/16}) scale(${k})"><path d="M-40-36Q0-${50+30*(k-1)*10} 40-36Q${56+(k-1)*60} 0 40 36Q0 ${50+(k-1)*60}-40 36Q-${56+(k-1)*60} 0-40-36Z" fill="#ffd23f" ${st(4)}/>${T(0,8,'CRISPS',16)}</g>${psi(700,80,.5)}`;
+  $('al').textContent=`${alt} m · air pressure ${Math.round(P*100)}%`}
+ const sayD=t=>{draw();say(t)};
+ $('fill').onclick=()=>{s.full=true;sayD('The cup is full right to the top.')};
+ $('card').onclick=()=>{if(!s.full){say('Fill the cup first!');return}s.card=true;sayD('The card is on top. No air bubble!')};
+ $('flip').onclick=()=>{if(!s.full){say('Fill the cup first!');return}s.flip=true;if(!s.card){s.splash=true;sayD('Splash! Without the card the water fell out. Over the sink, luckily!')}else sayD('Upside down, and you are still holding the card.')};
+ $('let').onclick=()=>{if(!(s.flip&&s.card&&!s.splash)){say('Fill, add the card and turn it over first.');return}s.let=true;sayD('Ta-da! The water stays in! The invisible ocean of air pushes up on the card from below.');$('res').innerHTML=winBox('Air presses on everything from every side, even from underneath.')};
+ $('again').onclick=()=>{s={full:false,card:false,flip:false,let:false,splash:false};$('res').innerHTML='';sayD('A fresh cup. Let’s try the trick again!')};
+ let lastA=0;$('alt').oninput=e=>{alt=+e.target.value;draw();if(alt>=2500&&lastA<2500)say('Up the mountain, there is less air pushing down, so the air inside the packet puffs it up like a pillow!');lastA=alt};
+ draw();say('Can water stay in an upside-down cup? Follow the steps, and do the real one over the sink!')}
+
+/* ===== app shell ===== */
+const GAMES=[g1,g2,g3,g4,g5,g6,g7],GNAME=['Friction Race','Coin Lever','Parade Tester','Shadow Clock','Ice Race','Clay Boat Challenge','Magic Card'];
+let book=0,rp=0,reading=false;
+function open(n){book=n;$('home').hidden=true;$('back').hidden=false;$('tPlay').hidden=false;$('tRead').hidden=false;$('ttl').innerHTML=`Psi’s ${GNAME[n-1]}<small>Free extra for “${STORIES[n-1].t}”</small>`;tab(false);GAMES[n-1]();rp=0;showPage();try{history.replaceState(null,'','#book-'+n)}catch(e){}}
+function home(){stopSpeech();reading=false;$('home').hidden=false;$('game').hidden=true;$('reader').hidden=true;$('back').hidden=true;$('tPlay').hidden=true;$('tRead').hidden=true;$('ttl').innerHTML='Psi’s Big Questions<small>Free games and read-along stories for the books by Tilly Harpwood</small>';try{history.replaceState(null,'','#')}catch(e){}}
+function tab(r){stopSpeech();reading=false;$('play').textContent='▶ Read to me';$('game').hidden=r;$('reader').hidden=!r;$('tPlay').setAttribute('aria-pressed',!r);$('tRead').setAttribute('aria-pressed',r)}
+function showPage(){const RP=BOOKS[book-1].pages,ST=STORIES[book-1].p;const [fn,idx]=RP[rp];$('rpic').innerHTML=fn();$('rtext').innerHTML=(rp===0?`<p style="font:800 26px 'Baloo 2'">${STORIES[book-1].t}</p>`:'')+idx.map(k=>`<p data-k="${k}">${ST[k]}</p>`).join('');$('pn').textContent=`${rp+1} / ${RP.length}`;$('prev').disabled=rp===0;$('next').disabled=rp===RP.length-1}
+function readPage(){const ps=[...$('rtext').querySelectorAll('p[data-k]')];let i=0;const RP=BOOKS[book-1].pages;
+ const nx=()=>{ps.forEach(p=>p.classList.remove('hl'));if(!reading)return;if(i>=ps.length){if(rp<RP.length-1){rp++;showPage();setTimeout(readPage,700)}else{reading=false;$('play').textContent='▶ Read to me'}return}const p=ps[i++];p.classList.add('hl');const c=clipFor(+p.dataset.k);c?playClip(c,p.textContent,nx):speak(p.textContent,nx)};if(rp===0&&VOICE[book])playClip('audio/p00.mp3',STORIES[book-1].t,nx);else nx()}
+$('play').onclick=()=>{if(reading){reading=false;stopSpeech();$('play').textContent='▶ Read to me';return}reading=true;$('play').textContent='■ Stop';readPage()};
+const turn=d=>{const L=BOOKS[book-1].pages.length;if(rp+d<0||rp+d>=L)return;rp+=d;reading=false;stopSpeech();$('play').textContent='▶ Read to me';showPage()};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
+document.querySelectorAll('#home button').forEach(b=>b.onclick=()=>open(+b.dataset.b));
+$('back').onclick=home;$('tPlay').onclick=()=>tab(false);$('tRead').onclick=()=>tab(true);
+open(1);$('back').hidden=true;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+}
+</script>
+</body>
+</html>
