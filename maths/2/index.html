@@ -540,10 +540,11 @@ const starfish=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${sta
 const lettuce=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 0C-34-20-20-34 0-30C20-34 34-20 26 0Z" fill="#7fd36a" ${st(4)}/><path d="M-12-2C-14-14-4-20 0-18C4-20 14-14 12-2" fill="#b6ef96" ${st(3)}/></g>`;
 const strawberry=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 22C-22 10-22-14-12-16C-4-18 4-18 12-16C22-14 22 10 0 22Z" fill="#e8443a" ${st(3)}/><path d="M-12-16L-4-24L0-16L4-24L12-16Z" fill="#2f9e5b" ${st(2)}/>${[[-6,-4],[6,-4],[0,6],[-8,6],[8,6]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="1.6" fill="#ffe066"/>`).join('')}</g>`;
 const plate=(x,y,w=120)=>`<ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="${w/7}" fill="#fffdf7" ${st(4)}/><ellipse cx="${x}" cy="${y}" rx="${w/2-14}" ry="${w/7-5}" fill="none" stroke="#c9b8a0" stroke-width="3"/>`;
-const coin=(x,y,r,t,fill='#ffcf5a',sides=0)=>{let shape;if(sides){let d='';for(let i=0;i<sides;i++){const a=-Math.PI/2+i*2*Math.PI/sides;d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}shape=`<path d="${d}Z" fill="${fill}" ${st(4)}/>`}else shape=`<circle r="${r}" fill="${fill}" ${st(4)}/>`;
- return `<g transform="translate(${x} ${y})">${shape}<circle r="${r*.78}" fill="none" stroke="${K}" stroke-width="1.5" opacity=".35"/>${T(0,r*.32,t,r*.75)}</g>`};
+const coin=(x,y,r,t,fill='#ffcf5a',sides=0,ridge=false)=>{let shape;if(sides){let d='';for(let i=0;i<sides;i++){const a=-Math.PI/2+i*2*Math.PI/sides;d+=(i?'L':'M')+(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)}shape=`<path d="${d}Z" fill="${fill}" ${st(4)}/>`}else shape=`<circle r="${r}" fill="${fill}" ${st(4)}/>`;
+ return `<g transform="translate(${x} ${y})">${shape}${ridge?`<circle r="${r-1.5}" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="1.5 2.5" opacity=".6"/>`:''}<circle r="${r*.78}" fill="none" stroke="${K}" stroke-width="1.5" opacity=".35"/>${T(0,r*.32,t,r*.75)}</g>`};
 const COINS={'1p':[16,'#d9895a'],'2p':[20,'#d9895a'],'5p':[16,'#d7dde6'],'10p':[22,'#d7dde6'],'20p':[20,'#d7dde6',7],'50p':[26,'#d7dde6',7],'£1':[22,'#ffcf5a',12],'£2':[27,'#ffcf5a']};
-const coinOf=(x,y,k,sc=1)=>{const [r,f,s]=COINS[k];return coin(x,y,r*sc,k,f,s||0)};
+Object.assign(COINS,{'1¢':[17,'#d9895a',0,0],'5¢':[20,'#d7dde6',0,0],'10¢':[15,'#d7dde6',0,1],'25¢':[22,'#d7dde6',0,1],'$1':[24,'#ffcf5a',0,0]});
+const coinOf=(x,y,k,sc=1)=>{const [r,f,s,rg]=COINS[k];return coin(x,y,r*sc,k,f,s||0,!!rg)};
 function clockFace(x,y,r,h,m,o={}){const ma=m*6-90,ha=(h%12)*30+m*.5-90,rad=a=>a*Math.PI/180;
  return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${o.fill||'#fffdf7'}" ${st(Math.max(4,r/14))}/>
  ${o.half?`<path d="M0 0V${-r+8}A${r-8} ${r-8} 0 0 1 0 ${r-8}Z" fill="#ffd23f" opacity=".55"/>`:''}${o.quarter?`<path d="M0 0V${-r+8}A${r-8} ${r-8} 0 0 1 ${r-8} 0Z" fill="#7fd0ff" opacity=".6"/>`:''}
@@ -690,24 +691,24 @@ function scPlateTry(){return svg(`<rect width="800" height="300" fill="#fff9e6"/
 
 /* ===== Book 6: money ===== */
 function jar(x,y,s=1,coins=true){return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-70" y="-150" width="140" height="22" rx="8" fill="#c98f55" ${st(4)}/><path d="M-80-128H80V-10Q80 0 70 0H-70Q-80 0-80-10Z" fill="#dff3ff" opacity=".9" ${st(5)}/>
- ${coins?['£1','50p','10p','20p','2p','5p','£2','1p','10p','50p'].map((k,i)=>coinOf(-48+(i%4)*32,-26-Math.floor(i/4)*26,k,.75)).join(''):''}<path d="M-64-112V-30" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`}
-function scJar(){return svg(`${room(290,'#fff1dc')}${win(400,120,1.1)}<rect x="250" y="210" width="300" height="20" rx="6" fill="#c98f55" ${st(4)}/>${jar(400,210,.9)}${psi(160,240,.7,6)}${coinOf(660,140,'50p',2.6)}${label(660,250,'seven sides!',24,'#fff4c0')}`)}
+ ${coins?['$1','25¢','10¢','5¢','1¢','25¢','1¢','10¢','5¢','25¢'].map((k,i)=>coinOf(-48+(i%4)*32,-26-Math.floor(i/4)*26,k,.75)).join(''):''}<path d="M-64-112V-30" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/></g>`}
+function scJar(){return svg(`${room(290,'#fff1dc')}${win(400,120,1.1)}<rect x="250" y="210" width="300" height="20" rx="6" fill="#c98f55" ${st(4)}/>${jar(400,210,.9)}${psi(160,240,.7,6)}${coinOf(660,140,'10¢',3.4)}${label(660,250,'tiny, with a bumpy edge!',22,'#fff4c0')}`)}
 function scPence(){return svg(`<rect width="800" height="360" fill="#eef8ff"/>${[...Array(10)].map((_,i)=>[...Array(10)].map((_,k)=>`<circle cx="${70+k*22}" cy="${70+i*22}" r="9" fill="#d9895a" ${st(1.5)}/>`).join('')).join('')}
- ${T(170,320,'100 pence',28)}${T(330,190,'=',56)}${coinOf(450,170,'£1',3)}${T(450,320,'1 pound',28)}${ruler(560,150,200,1,false)}${T(660,120,'100 cm = 1 m',22)}`)}
+ ${T(170,320,'100 cents',28)}${T(330,190,'=',56)}${coinOf(450,170,'$1',2.8)}${T(450,320,'1 dollar',28)}${ruler(560,150,200,1,false)}${T(660,120,'100 cm = 1 m',22)}`)}
 function scBarter(){return svg(`${sky()}${grass(250)}${psi(200,230,.75)}${pip(560,250,.7,true)}<g transform="translate(320 120)"><rect x="-40" y="-40" width="80" height="80" rx="14" fill="#ffd23f" ${st(4)}/>${star(0,0,26,'#ff6fb0')}</g>
  <g transform="translate(450 140) rotate(30)"><path d="M0-50C20-30 14 40 0 50C-14 40-20-30 0-50Z" fill="#ff9a3c" ${st(4)}/><path d="M0-50l-12-20M0-50l12-20M0-50V-74" stroke="#2f9e5b" stroke-width="6" stroke-linecap="round"/></g>
  ${arrow(340,70,430,70,'#2f9e5b',6)}${arrow(430,200,340,200,'#2f9e5b',6)}<g transform="translate(700 120)"><circle r="70" fill="#c9c2b4" ${st(5)}/><circle r="20" fill="#bfe8ff" ${st(4)}/></g>${T(700,220,'stone money!',20)}`)}
 function toyShop(){return `<rect width="800" height="360" fill="#fff1f6"/><rect x="420" y="60" width="340" height="170" rx="16" fill="#fffdf7" ${st(5)}/><path d="M420 230H760V300H420Z" fill="#c98f55" ${st(5)}/>`}
-function scToyShop(){return svg(`${toyShop()}<circle cx="500" cy="190" r="34" fill="#ff6fb0" ${st(4)}/><path d="M476 176q24-14 48 0" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>${label(500,128,'70p',24,'#ffd23f')}<g transform="translate(670 170) rotate(-20)"><rect x="-70" y="-14" width="140" height="28" rx="12" fill="#2f7fd6" ${st(4)}/><circle cx="-70" r="22" fill="#bfe8ff" ${st(4)}/></g>${label(670,100,'£10',24,'#ffd23f')}
- ${psi(200,230,.7)}${coinOf(300,150,'£1',1.6)}${mum(90,345,.6,{book:false})}`)}
-function scChange(){return svg(`<rect width="800" height="360" fill="#eef8ff"/>${hopLine(60,200,7,10,10,66,true).replace(/>(\d+)<\/text>/g,(m,d)=>'>'+(d*10)+'</text>')}${coinOf(520,90,'10p',2)}${coinOf(590,90,'10p',2)}${coinOf(660,90,'10p',2)}
+function scToyShop(){return svg(`${toyShop()}<circle cx="500" cy="190" r="34" fill="#ff6fb0" ${st(4)}/><path d="M476 176q24-14 48 0" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>${label(500,128,'70¢',24,'#ffd23f')}<g transform="translate(670 170) rotate(-20)"><rect x="-70" y="-14" width="140" height="28" rx="12" fill="#2f7fd6" ${st(4)}/><circle cx="-70" r="22" fill="#bfe8ff" ${st(4)}/></g>${label(670,100,'$10',24,'#ffd23f')}
+ ${psi(200,230,.7)}${coinOf(300,150,'$1',1.6)}${mum(90,345,.6,{book:false})}`)}
+function scChange(){return svg(`<rect width="800" height="360" fill="#eef8ff"/>${hopLine(60,200,7,10,10,66,true).replace(/>(\d+)<\/text>/g,(m,d)=>'>'+(d*10)+'</text>')}${coinOf(520,90,'10¢',2.6)}${coinOf(590,90,'10¢',2.6)}${coinOf(660,90,'10¢',2.6)}
  ${T(200,90,'100 − 70 = 30',38)}${label(400,320,'Count up from 70: 80, 90, 100. Thirty back!',22,'#fff4c0')}`)}
-function scSaving(){return svg(`${room(290,'#fff1dc')}${jar(170,280,1)}${label(170,90,'£4',30,'#ffd23f')}${[...Array(6)].map((_,i)=>`<rect x="${320+i*72}" y="170" width="60" height="60" rx="10" fill="#fffdf7" ${st(4)}/>${T(350+i*72,250+12,'week '+(i+1),16)}${coinOf(350+i*72,200,'£1',.9)}`).join('')}
+function scSaving(){return svg(`${room(290,'#fff1dc')}${jar(170,280,1)}${label(170,90,'$4',30,'#ffd23f')}${[...Array(6)].map((_,i)=>`<rect x="${320+i*72}" y="170" width="60" height="60" rx="10" fill="#fffdf7" ${st(4)}/>${T(350+i*72,250+12,'week '+(i+1),16)}${coinOf(350+i*72,200,'$1',.9)}`).join('')}
  ${T(540,120,'4 + 6 = 10',34)}<g transform="translate(700 70) rotate(-20)"><rect x="-50" y="-12" width="100" height="24" rx="10" fill="#2f7fd6" ${st(4)}/></g>`)}
 function scBreadcrumb(){return svg(`<rect width="800" height="360" fill="#fff1f6"/><rect x="200" y="60" width="400" height="90" rx="20" fill="#ff6fb0" ${st(5)}/>${T(400,122,'TOY SHOP',46,'middle','#fffdf7')}
  ${barnaby(420,62,.8)}<g transform="translate(500 40)"><path d="M-12-6Q0-16 12-6Q16 6 0 8Q-16 6-12-6Z" fill="#e8c088" ${st(3)}/></g>${psi(220,290,.6)}${bubble(540,250,'…then I ate it!',280,-60)}`)}
 function scShopTry2(){return svg(`<rect width="800" height="300" fill="#fff9e6"/><rect x="40" y="170" width="720" height="40" rx="10" fill="#c98f55" ${st(4)}/>
- ${[['teddy','#c98f55',60],['car','#e8443a',40],['ball','#ff6fb0',70]].map(([t,c,p],i)=>`<g transform="translate(${160+i*240} 130)"><circle r="34" fill="${c}" ${st(4)}/>${label(0,-60,p+'p',22,'#ffd23f')}${T(0,70,t,18)}</g>`).join('')}${coinOf(400,260,'£1',1.2)}`,300)}
+ ${[['teddy','#c98f55',60],['car','#e8443a',40],['ball','#ff6fb0',70]].map(([t,c,p],i)=>`<g transform="translate(${160+i*240} 130)"><circle r="34" fill="${c}" ${st(4)}/>${label(0,-60,p+'¢',22,'#ffd23f')}${T(0,70,t,18)}</g>`).join('')}${coinOf(400,260,'$1',1.2)}`,300)}
 
 /* ===== Book 7: shapes ===== */
 function cube(x,y,s=60,c='#7fd0ff',o={}){const d=s*.5;const P=[[0,0],[s,0],[s,s],[0,s]].map(([a,b])=>[x+a,y+b]),Q=P.map(([a,b])=>[a+d,b-d]);
@@ -802,8 +803,8 @@ const BOOKS=[
 {n:6,c:['#e8a317','#fff4d0'],pages:[[scJar,[0,1,2]],[scPence,[3,4],[4]],[scBarter,[5,6],[6]],[scToyShop,[7,8]],[scChange,[9,10]],[scSaving,[11,12,13,14]],[scBreadcrumb,[15,16]],[()=>bedScene(gn()),[17,18,19]]],
  talk:['Just swap stickers!','What if Pip says no?','“Why can’t we just swap my sticker for Pip’s carrot?”','“Why did the shopkeeper give me money back?”'],
  whatif:['What if there was no money at all?','Play a swapping game with your toys. What happens when the other person doesn’t want what you have? Now play again with pretend coins. Which game is easier?','a kind of <b>old money</b>','three (shells, beads and big stone wheels)','On the island of Yap, some stone money is taller than a grown-up. It is too heavy to move, so everyone just remembers who owns it!',scBarter],
- tryit:['the toy shop','a few toys, sticky notes for prices, and real or paper coins',['Give each toy a price below £1 (or $1), like 70p.','The customer pays with £1. The shopkeeper works out the change.','Count up from the price: 70… 80, 90, 100. That is thirty back!','Draw a saving chart with a box for every week. What would you save for?'],'Coins are small and dirty: keep them away from babies, and wash your hands after playing.',scShopTry2],
- words:[['Coin','A small, flat piece of metal money. Each one has its own size and shape.'],['Pound and pence','British money. 100 pence make 1 pound.'],['Barter','Swapping things without using money.'],['Price','How much something costs.'],['Change','The money you get back when you pay too much.'],['Saving','Keeping money now so you can buy something bigger later.']],
+ tryit:['the toy shop','a few toys, sticky notes for prices, and real or paper coins',['Give each toy a price below one dollar, like 70¢.','The customer pays with $1. The shopkeeper works out the change.','Count up from the price: 70… 80, 90, 100. That is thirty back!','Draw a saving chart with a box for every week. What would you save for?'],'Coins are small and dirty: keep them away from babies, and wash your hands after playing.',scShopTry2],
+ words:[['Coin','A small, flat piece of metal money. Each one has its own size, colour and edge.'],['Dollar and cent','Money in the USA. 100 cents make 1 dollar.'],['Barter','Swapping things without using money.'],['Price','How much something costs.'],['Change','The money you get back when you pay too much.'],['Saving','Keeping money now so you can buy something bigger later.']],
  fridge:['We are saving up for…'],scientist:['The coin makers of Lydia','Turkey, about 2,600 years ago','They made some of the very first coins in the world, stamped with a lion’s head.']},
 {n:7,c:['#e8443a','#ffe9e6'],pages:[[scParade2D,[0,1,2],[2]],[scParade3D,[3,4]],[scCubeCount,[5,6,7]],[scEdges,[8,9]],[scEuler,[10,11],[10]],[scPyramidCount,[12,13,14],[14]],[scBall,[15,16]],[scNet,[17,18,19]],[()=>bedScene(gn()),[20,21,22]]],
  talk:['How many faces?','Count them!','“Is a ball a flat shape or a fat shape?”','“How many corners does a ball have? How many does a cube have?”'],
@@ -934,21 +935,21 @@ function g5(){const TG=[[10,0],[10,30],[10,15],[3,0],[7,30],[4,15],[12,0],[6,30]
 
 /* ===== 6 toy shop change ===== */
 function g6(){const ITEMS=[['bouncy ball','#ff6fb0'],['toy car','#e8443a'],['yo-yo','#2f7fd6'],['rubber duck','#ffd23f'],['sticker book','#9be38a']];let it,price,tray=[],score=0;
- const CV={'50p':50,'20p':20,'10p':10,'5p':5};
- function newItem(){it=ITEMS[rnd(0,ITEMS.length-1)];price=rnd(2,19)*5;tray=[];draw();say(`The ${it[0]} costs ${price}p. The customer pays with one pound. How much change should you give back?`);$('res').innerHTML=''}
+ const CV={'25¢':25,'10¢':10,'5¢':5,'1¢':1};
+ function newItem(){it=ITEMS[rnd(0,ITEMS.length-1)];price=rnd(2,19)*5;tray=[];draw();say(`The ${it[0]} costs ${price} cents. The customer pays with one dollar. How much change should you give back?`);$('res').innerHTML=''}
  ctl().innerHTML=`<div class="row"><b>Give change:</b> ${Object.keys(CV).map(c=>`<button class="cn" data-c="${c}">${c}</button>`).join('')} ${btn('clr','Empty tray')}</div><div class="row">${btn('chk','Give it to the customer!','go')} ${btn('nx','Next customer')}</div><div class="res" id="res"></div>`;
  function draw(){const sum=tray.reduce((a,c)=>a+CV[c],0);
   stage().innerHTML=`<rect width="800" height="380" fill="#fff1f6"/><rect x="40" y="250" width="720" height="110" rx="16" fill="#c98f55" ${st(5)}/>
-  <g transform="translate(170 170)"><circle r="56" fill="${it[1]}" ${st(5)}/>${T(0,10,it[0],18)}</g>${label(170,80,price+'p',34,'#ffd23f')}${coinOf(360,150,'£1',2)}${T(360,230,'paid',22)}
-  <rect x="470" y="270" width="270" height="80" rx="14" fill="#fffdf7" ${st(4)}/>${tray.map((c,i)=>coinOf(500+(i%7)*36,310,c,.8)).join('')}${T(605,242,"change: "+sum+"p",22)}
+  <g transform="translate(170 170)"><circle r="56" fill="${it[1]}" ${st(5)}/>${T(0,10,it[0],18)}</g>${label(170,80,price+'¢',34,'#ffd23f')}${coinOf(360,150,'$1',2)}${T(360,230,'paid',22)}
+  <rect x="470" y="270" width="270" height="80" rx="14" fill="#fffdf7" ${st(4)}/>${tray.map((c,i)=>coinOf(500+(i%7)*36,310,c,.8)).join('')}${T(605,242,"change: "+sum+"¢",22)}
   ${hopLineMini(price,sum)}${psi(700,120,.45)}`}
  function hopLineMini(p,s){let o='';const x0=440,w=24;for(let v=0;v<=100;v+=10)o+=`<path d="M${x0+v*w/10} 40v12" ${st(3)}/>`+(v%20===0?T(x0+v*w/10,76,v,14):'');o=`<path d="M${x0} 46H${x0+240}" ${st(4)}/>`+o+`<circle cx="${x0+p*w/10}" cy="46" r="8" fill="#ff6fb0" ${st(2)}/>`;
   if(s)o+=`<path d="M${x0+p*w/10} 36Q${x0+(p+Math.min(s,100-p)/2)*w/10} 0 ${x0+Math.min(100,p+s)*w/10} 36" fill="none" stroke="#2f9e5b" stroke-width="5" stroke-linecap="round"/>`;return o}
  document.querySelectorAll('.cn').forEach(b=>b.onclick=()=>{if(tray.length<12){tray.push(b.dataset.c);draw()}});
  $('clr').onclick=()=>{tray=[];draw()};$('nx').onclick=newItem;
  $('chk').onclick=()=>{const sum=tray.reduce((a,c)=>a+CV[c],0),need=100-price;
-  if(sum===need){score++;say(`Perfect! ${price} pence plus ${need} pence makes one hundred pence, one pound. The customer is happy!`);$('res').innerHTML=`<div>happy customers<span style="font-size:32px">${score}</span></div>`+(score>=3?mwin('Count up from the price to 100 to find the change.'):'')}
-  else say(sum<need?`That’s only ${sum}p. Count up from ${price}: you need to get all the way to 100.`:`Oops, that’s too much! The change should be ${need>sum?'more':'less'}. Try again.`)};
+  if(sum===need){score++;say(`Perfect! ${price} cents plus ${need} cents makes one hundred cents, one dollar. The customer is happy!`);$('res').innerHTML=`<div>happy customers<span style="font-size:32px">${score}</span></div>`+(score>=3?mwin('Count up from the price to 100 to find the change.'):'')}
+  else say(sum<need?`That’s only ${sum} cents. Count up from ${price}: you need to get all the way to 100.`:`Oops, that’s too much! The change should be ${need>sum?'more':'less'}. Try again.`)};
  newItem()}
 
 /* ===== 7 shape counter ===== */
