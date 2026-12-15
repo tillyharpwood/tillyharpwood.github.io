@@ -831,10 +831,11 @@ const btn=(id,t,cls='')=>`<button id="${id}" class="${cls}">${t}</button>`;
 const winBox=t=>`<div class="win">★ You did a real experiment!<span>${t} <b class="badge">★ Real Science</b></span></div>`;
 function pressGroup(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b))}
 function animate(dur,fn,end){let t0=null;const st2=ts=>{if(!t0)t0=ts;const u=Math.min(1,(ts-t0)/dur);fn(u);if(u<1)requestAnimationFrame(st2);else end&&end()};requestAnimationFrame(st2)}
-const mwin=t=>`<div class="win">★ You worked it out like a real mathematician!<span>${t} <b class="badge">★ Real Maths</b></span></div>`;
+const mwin=t=>`<div class="win">${SERIES.key==='maths'?'★ You worked it out like a real mathematician!':'★ You found out like a real scientist!'}<span>${t} <b class="badge">${SERIES.badge}</b></span></div>`;
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const stepper=(id,lab,v)=>`<span class="row" style="gap:6px"><b>${lab}</b><button id="${id}-" aria-label="less">−</button><b id="${id}" style="min-width:2ch;text-align:center;font-size:26px">${v}</b><button id="${id}+" aria-label="more">+</button></span>`;
 function bindStep(id,get,set,min,max){$(id+'-').onclick=()=>{set(Math.max(min,get()-1));$(id).textContent=get()};$(id+'+').onclick=()=>{set(Math.min(max,get()+1));$(id).textContent=get()}}
+
 
 /* ===== 1 bead tower ===== */
 function g1(){let N,loose,tens,guess=null;const pos=[];
@@ -991,7 +992,7 @@ function g8(){let H=0,Tt=0,guess=10,run=false,big=false;
  $('rs').onclick=()=>{if(run)return;H=0;Tt=0;big=false;draw();say('Make a guess, then flip!')};
  draw();say('Heads or tails? Guess how many heads you will get in twenty flips, then flip the coin!')}
 
-const GAMES=[g1,g2,g3,g4,g5,g6,g7,g8],GNAME=['Bead Tower','Seesaw Sums','Strawberry Share','Measure Lab','Clock Tower','Toy Shop Change','Shape Counter','Coin Flip Lab'];
+const GAMES=[g1,g2,g3,g4,g5,g6,g7,g8],GNAME=["Bead Tower", "Seesaw Sums", "Strawberry Share", "Measure Lab", "Clock Tower", "Toy Shop Change", "Shape Counter", "Coin Flip Lab"];
 let book=0,rp=0,reading=false;
 function open(n){book=n;$('home').hidden=true;$('back').hidden=false;$('tPlay').hidden=false;$('tRead').hidden=false;$('ttl').innerHTML=`Psi’s ${GNAME[n-1]}<small>Free extra for “${STORIES[n-1].t}”</small>`;tab(false);GAMES[n-1]();rp=0;showPage();try{history.replaceState(null,'','#book-'+n)}catch(e){}}
 function home(){stopSpeech();reading=false;$('home').hidden=false;$('game').hidden=true;$('reader').hidden=true;$('back').hidden=true;$('tPlay').hidden=true;$('tRead').hidden=true;$('ttl').innerHTML='Psi’s Big Questions: Maths<small>Free games and read-along stories for the books by Tilly Harpwood</small>';try{history.replaceState(null,'','#')}catch(e){}}
