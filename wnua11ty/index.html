@@ -559,7 +559,7 @@ const $=id=>document.getElementById(id);
 $('face').innerHTML=psiKidSVG();
 let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
 function speak(t,onend){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const en=voices.filter(v=>/en[-_]GB/i.test(v.lang));u.voice=en.find(v=>/female|libby|sonia|kate|serena|martha/i.test(v.name))||en[0]||null;u.lang='en-GB';u.rate=.92;u.pitch=1.05;if(onend)u.onend=onend;speechSynthesis.speak(u)}catch(e){onend&&onend()}}
-function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}}
+let au=null;try{au=new Audio();au.preload='auto'}catch(e){}const VOICE={4:true};function clipFor(k){return VOICE[book]?`p${String(k+1).padStart(2,'0')}.mp3`:null}function stopSpeech(){try{speechSynthesis.cancel()}catch(e){}try{if(au){au.onended=au.onerror=null;au.pause()}}catch(e){}}function playClip(src,txt,onend){stopSpeech();if(!au)return speak(txt,onend);let done=false;const fb=()=>{if(done)return;done=true;au.onended=au.onerror=null;speak(txt,onend)};au.onended=()=>{if(done)return;done=true;au.onended=au.onerror=null;onend&&onend()};au.onerror=fb;try{au.src=src;const pr=au.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}}
 function say(t){$('line').textContent=t;speak(t)}
 const stage=()=>$('stage'),ctl=()=>$('ctl');
 const btn=(id,t,cls='')=>`<button id="${id}" class="${cls}">${t}</button>`;
@@ -699,7 +699,7 @@ function home(){stopSpeech();reading=false;$('home').hidden=false;$('game').hidd
 function tab(r){stopSpeech();reading=false;$('play').textContent='▶ Read to me';$('game').hidden=r;$('reader').hidden=!r;$('tPlay').setAttribute('aria-pressed',!r);$('tRead').setAttribute('aria-pressed',r)}
 function showPage(){const RP=BOOKS[book-1].pages,ST=STORIES[book-1].p;const [fn,idx]=RP[rp];$('rpic').innerHTML=fn();$('rtext').innerHTML=(rp===0?`<p style="font:800 26px 'Baloo 2'">${STORIES[book-1].t}</p>`:'')+idx.map(k=>`<p data-k="${k}">${ST[k]}</p>`).join('');$('pn').textContent=`${rp+1} / ${RP.length}`;$('prev').disabled=rp===0;$('next').disabled=rp===RP.length-1}
 function readPage(){const ps=[...$('rtext').querySelectorAll('p[data-k]')];let i=0;const RP=BOOKS[book-1].pages;
- const nx=()=>{ps.forEach(p=>p.classList.remove('hl'));if(!reading)return;if(i>=ps.length){if(rp<RP.length-1){rp++;showPage();setTimeout(readPage,700)}else{reading=false;$('play').textContent='▶ Read to me'}return}const p=ps[i++];p.classList.add('hl');speak(p.textContent,nx)};nx()}
+ const nx=()=>{ps.forEach(p=>p.classList.remove('hl'));if(!reading)return;if(i>=ps.length){if(rp<RP.length-1){rp++;showPage();setTimeout(readPage,700)}else{reading=false;$('play').textContent='▶ Read to me'}return}const p=ps[i++];p.classList.add('hl');const c=clipFor(+p.dataset.k);c?playClip(c,p.textContent,nx):speak(p.textContent,nx)};if(rp===0&&VOICE[book])playClip('p00.mp3',STORIES[book-1].t,nx);else nx()}
 $('play').onclick=()=>{if(reading){reading=false;stopSpeech();$('play').textContent='▶ Read to me';return}reading=true;$('play').textContent='■ Stop';readPage()};
 const turn=d=>{const L=BOOKS[book-1].pages.length;if(rp+d<0||rp+d>=L)return;rp+=d;reading=false;stopSpeech();$('play').textContent='▶ Read to me';showPage()};
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);
