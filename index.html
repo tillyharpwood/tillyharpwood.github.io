@@ -1,3 +1,272 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilly Harpwood</title>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(#6a4bb8,#d6f6ff);font:20px system-ui;color:#3a2414;text-align:center;padding:20px">
-<div style="background:#fffdf7;border:4px solid #3a2414;border-radius:24px;padding:28px;max-width:440px"><h1 style="margin:0 0 8px">Tilly Harpwood</h1><p>Children’s science storybooks.<br>Scan the QR code in your book to open its free game.</p></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilly Harpwood · Psi’s Big Questions · science picture books for little scientists</title>
+<meta name="description" content="Psi’s Big Questions: picture books where Psi, a little wave, and her Mum find out how the world works. Physics, maths and nature for ages 3–7, each with a free game. Free printable Christmas pack.">
+<meta name="theme-color" content="#5a3ea8">
+<meta property="og:title" content="Psi’s Big Questions · Tilly Harpwood">
+<meta property="og:description" content="Science picture books for little scientists. Free Christmas & New Year colouring pack inside.">
+<meta property="og:image" content="https://tillyharpwood.github.io/img/og.webp">
+<meta property="og:url" content="https://tillyharpwood.github.io/">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:swap;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:swap;src:url(fonts/baloo-2-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/andika-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/andika-latin-700-normal.woff2) format('woff2')}
+:root{--ink:#2e1d10;--cream:#fffaf0;--paper:#fff;--violet:#5a3ea8;--violet2:#7b5fd0;--sky:#d6f3ff;--wave:#4fb0ee;--pink:#f48fb1;--sun:#ffc93c;--r:26px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 Andika,system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+h1,h2,h3,.btn,.tab,nav a{font-family:'Baloo 2',system-ui,sans-serif}
+h1,h2,h3{line-height:1.12;margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,92vw);margin:auto}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(90,62,168,.92);backdrop-filter:blur(8px);color:#fff}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 22px 'Baloo 2';letter-spacing:.2px}
+.logo svg{width:34px;height:42px}
+nav{margin-left:auto;display:flex;gap:4px}
+nav a{text-decoration:none;font-weight:600;font-size:16px;padding:6px 12px;border-radius:99px}
+nav a:hover{background:rgba(255,255,255,.16)}
+@media(max-width:720px){nav a:not(.cta){display:none}}
+nav a.cta{background:var(--sun);color:var(--ink)}
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 75% 35%,#8f74e6 0,transparent 45%),linear-gradient(160deg,#5a3ea8 0%,#6d52c4 55%,#4a92d8 100%);padding:70px 0 150px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px}
+@media(max-width:820px){.stage{height:300px}.hero{padding-bottom:120px}.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .btns{justify-content:center}}
+.kicker{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 14px;border-radius:99px;font:600 15px 'Baloo 2';letter-spacing:.5px}
+.hero h1{font-size:clamp(44px,7vw,82px);font-weight:800;margin:14px 0 10px;text-shadow:0 4px 0 rgba(30,10,80,.25)}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p.lead{font-size:clamp(18px,2.2vw,22px);max-width:560px;opacity:.95;margin:0 0 26px}
+@media(max-width:820px){.hero p.lead{margin-inline:auto}}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;text-decoration:none;padding:13px 26px;border-radius:99px;border:3px solid var(--ink);background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.btn.ghost{background:#fff}
+.stage{position:relative;height:360px;display:grid;place-items:center}
+.psi{width:230px;height:auto;filter:drop-shadow(0 18px 18px rgba(20,0,60,.35));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-3deg)}}
+.bubble{position:absolute;top:8px;right:0;background:#fff;color:var(--ink);font:800 20px 'Baloo 2';padding:10px 18px;border-radius:22px;border:3px solid var(--ink);transform:rotate(4deg)}
+.bubble:after{content:"";position:absolute;left:28px;bottom:-14px;border:12px solid transparent;border-top-color:var(--ink);border-bottom:0}
+@media(max-width:820px){.bubble{right:8%}}
+.star{position:absolute;color:var(--sun);font-size:28px;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35;transform:scale(.8)}}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:120px}
+/* sections */
+section{padding:84px 0}
+.h2{text-align:center;margin-bottom:40px}
+.h2 h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}
+.h2 p{max-width:640px;margin:10px auto 0;font-size:19px;opacity:.85}
+.eyebrow{font:800 15px 'Baloo 2';letter-spacing:2px;text-transform:uppercase;color:var(--violet2)}
+/* xmas */
+#free{background:linear-gradient(180deg,#1d2f6b,#2a3f8f);color:#fff;position:relative;overflow:hidden}
+#free .eyebrow{color:var(--sun)}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;font-style:normal}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+.pack{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
+@media(max-width:860px){.pack{grid-template-columns:1fr}}
+.pack ul{padding:0;list-style:none;margin:20px 0 28px}
+.pack li{padding:6px 0 6px 36px;position:relative}
+.pack li:before{content:"❄";position:absolute;left:4px;color:var(--sky)}
+.pages{display:flex;gap:14px;overflow-x:auto;padding:10px 4px 18px;scroll-snap-type:x mandatory}
+.pages figure{flex:0 0 170px;margin:0;scroll-snap-align:start;transition:transform .2s}
+.pages figure:nth-child(odd){transform:rotate(-2deg)}.pages figure:nth-child(even){transform:rotate(2deg)}
+.pages figure:hover{transform:rotate(0) scale(1.05)}
+.pages img{border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.35);background:#fff}
+.pages figcaption{text-align:center;font-size:14px;margin-top:8px;opacity:.85}
+.small{font-size:15px;opacity:.75}
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.about img{border-radius:var(--r);border:4px solid var(--ink);box-shadow:10px 10px 0 var(--sun)}
+.about h2{font-size:clamp(32px,4vw,46px);margin:6px 0 14px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pills span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:4px 14px;font:600 16px 'Baloo 2'}
+/* books */
+#books{background:var(--sky)}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tab{cursor:pointer;font-weight:800;font-size:20px;padding:10px 24px;border-radius:99px;border:3px solid var(--ink);background:#fff;color:var(--ink)}
+.tab small{font-size:14px;opacity:.6;margin-left:4px}
+.tab.on{background:var(--c);color:#fff}
+.tab.on small{opacity:.9}
+.shelf{display:none}.shelf.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.sub{text-align:center;margin:0 0 26px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.book{background:#fff;border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 var(--ink);transition:transform .2s}
+.book:hover{transform:translateY(-4px) rotate(-.5deg)}
+.art{border-bottom:3px solid var(--ink);background:#fff;aspect-ratio:640/336;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover}
+.bt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bt h3{font-size:21px;font-weight:800}
+.q{margin:0;color:var(--c);font-weight:700;font-size:17px}
+.g{margin:0;font-size:15px;opacity:.85}
+.soon{margin-top:auto;align-self:flex-start;font:800 13px 'Baloo 2';letter-spacing:.6px;text-transform:uppercase;background:var(--c);color:#fff;padding:3px 12px;border-radius:99px}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.tip{background:#fff;border-radius:var(--r);padding:26px;border:2px solid #eadfcd;position:relative}
+.ti{font-size:34px;width:60px;height:60px;display:grid;place-items:center;background:var(--cream);border-radius:50%;margin-bottom:12px}
+.tip h3{font-size:23px;margin-bottom:6px}
+.tip p{margin:0 0 12px}
+.tip cite{font-style:normal;font-size:14px;opacity:.65}
+/* follow */
+#follow{background:linear-gradient(160deg,#5a3ea8,#4a92d8);color:#fff;text-align:center}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
+.socials a{display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);text-decoration:none;font:800 19px 'Baloo 2';padding:12px 22px;border-radius:99px;border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
+.socials a:hover{transform:translateY(-2px)}
+.socials svg{width:24px;height:24px}
+footer{background:var(--ink);color:#e9dcc8;padding:34px 0;font-size:15px;text-align:center}
+footer p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top"><svg viewBox="-80 -110 160 200" aria-hidden="true"><path d="M-58 8C-62-40-30-64 0-64C30-64 62-40 58 8C56 38 50 58 42 72H-42C-50 58-56 38-58 8Z" fill="#9adcff" stroke="#2e1d10" stroke-width="10"/></svg>Tilly Harpwood</a>
+ <nav><a href="#about">Meet Psi</a><a href="#books">Books</a><a href="#grownups">For grown-ups</a><a href="#follow">Follow</a><a class="cta" href="#free">Free pack 🎁</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kicker">Psi’s Big Questions · ages 3–7</span>
+   <h1>Big questions for <em>little scientists</em></h1>
+   <p class="lead">Picture books where Psi, a curious little wave, and her Mum find out how the world really works: pushes and shadows, counting and chance, seeds and heartbeats. Every book comes with a free game to play together.</p>
+   <div class="btns"><a class="btn" href="#free">🎄 Free Christmas pack</a><a class="btn ghost" href="#books">Meet the books</a></div>
+  </div>
+  <div class="stage">
+   <span class="bubble">Why? Why? Why?</span>
+   <span class="star" style="left:10%;top:22%">★</span><span class="star" style="right:12%;top:46%;animation-delay:1s">★</span><span class="star" style="left:22%;bottom:14%;animation-delay:2s;font-size:20px">★</span>
+   <svg class="psi" viewBox="-80 -110 160 200" role="img" aria-label="Psi, a little blue wave with a pink bow"><defs><linearGradient id="psiBodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f8ff"/><stop offset=".55" stop-color="#9adcff"/><stop offset="1" stop-color="#4fb0ee"/></linearGradient><linearGradient id="psiCrestG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2f8fe0"/></linearGradient></defs><path d="M-55 22q-18 4-22-10" fill="none" stroke="#3a2414" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"></path><path d="M-55 22q-18 4-22-10" fill="none" stroke="#9adcff" stroke-width="9" stroke-linecap="round"></path>
+<path d="M55 22q18 4 22-10" fill="none" stroke="#3a2414" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"></path><path d="M55 22q18 4 22-10" fill="none" stroke="#9adcff" stroke-width="9" stroke-linecap="round"></path><path d="M-58 8C-62-40-30-64 0-64C30-64 62-40 58 8C56 38 50 58 42 72C33 64 25 80 14 71C6 82-6 82-14 71C-25 80-33 64-42 72C-50 58-56 38-58 8Z" fill="url(#psiBodyG)" stroke="#3a2414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M-50 44q12-8 25 0t25 0t25 0t25 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"></path><path d="M-42 72C-33 64-25 80-14 71C-6 82 6 82 14 71C25 80 33 64 42 72" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"></path><path d="M0-62C-6-86 12-102 24-90C34-80 24-66 12-72C4-76 8-86 16-84" fill="none" stroke="#3a2414" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M0-62C-6-86 12-102 24-90C34-80 24-66 12-72C4-76 8-86 16-84" fill="none" stroke="url(#psiCrestG)" stroke-width="7" stroke-linecap="round"></path>
+<path d="M-2-70C-4-84 6-94 16-92" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"></path>
+<path d="M0-64l-15-9v18ZM0-64l15-9v18Z" fill="#ff7eb6" stroke="#3a2414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path><circle cx="0" cy="-64" r="4.5" fill="#ff9ec2" stroke="#3a2414" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></circle><ellipse cx="-30" cy="-34" rx="10" ry="16" fill="#fff" opacity=".55" transform="rotate(30 -30 -34)"></ellipse><g class="psiEyes"><ellipse cx="-22" cy="-6" rx="15" ry="18" fill="#3a2414"></ellipse>
+<ellipse cx="-22" cy="-6" rx="12.6" ry="15.6" fill="#2f7fd6"></ellipse>
+<ellipse cx="-22" cy="1" rx="8.5" ry="5.5" fill="#8fd0ff"></ellipse>
+<ellipse cx="-22" cy="-4.5" rx="7.2" ry="9" fill="#120a06"></ellipse>
+<circle cx="-26.5" cy="-12" r="4.6" fill="#fff"></circle><circle cx="-17" cy="0.5" r="2.2" fill="#fff"></circle><path d="M-33 -19l-7 -5M-36 -12l-8 -2" stroke="#3a2414" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"></path><ellipse cx="22" cy="-6" rx="15" ry="18" fill="#3a2414"></ellipse>
+<ellipse cx="22" cy="-6" rx="12.6" ry="15.6" fill="#2f7fd6"></ellipse>
+<ellipse cx="22" cy="1" rx="8.5" ry="5.5" fill="#8fd0ff"></ellipse>
+<ellipse cx="22" cy="-4.5" rx="7.2" ry="9" fill="#120a06"></ellipse>
+<circle cx="17.5" cy="-12" r="4.6" fill="#fff"></circle><circle cx="27" cy="0.5" r="2.2" fill="#fff"></circle><path d="M33 -19l7 -5M36 -12l8 -2" stroke="#3a2414" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"></path></g>
+<ellipse cx="-38" cy="16" rx="9" ry="5.5" fill="#ff9ec2" opacity=".75"></ellipse><ellipse cx="38" cy="16" rx="9" ry="5.5" fill="#ff9ec2" opacity=".75"></ellipse>
+<path d="M-8 18Q0 30 8 18Z" fill="#e8577a" stroke="#3a2414" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+  </div>
+ </div>
+ <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C180 10 360 110 540 60S900 10 1080 60 1300 100 1440 50V120H0Z" fill="#9adcff" opacity=".45"/><path d="M0 80C200 40 380 120 600 80S980 40 1180 80 1360 100 1440 80V120H0Z" fill="#1d2f6b"/></svg>
+</section>
+
+<section id="free">
+ <div class="snow" aria-hidden="true"></div>
+ <div class="wrap pack">
+  <div>
+   <span class="eyebrow">Free printable · our Christmas gift</span>
+   <h2 style="font-size:clamp(34px,4.6vw,52px);margin:8px 0 12px">Psi’s Christmas &amp; New Year Pack</h2>
+   <p>Seven cosy pages to colour, draw and fill in over the holidays. Print at home on A4 or Letter paper.</p>
+   <ul>
+    <li>Colour Psi, a Christmas tree and a snowman</li>
+    <li>Write a letter to Santa</li>
+    <li>Finish the snowflake: real ones always have six arms!</li>
+    <li>“My lap around the Sun”: your child’s own year in pictures</li>
+   </ul>
+   <div class="btns"><a class="btn" href="freebies/Psi_Christmas_and_New_Year_Pack.pdf" download>⬇ Download the free PDF</a></div>
+   <p class="small" style="margin-top:14px">Free for personal and classroom use. No sign-up, no email.</p>
+  </div>
+  <div class="pages"><figure><img src="img/xmas0.webp" alt="Colouring page: Cover" loading="lazy" width="560" height="792"><figcaption>Cover</figcaption></figure><figure><img src="img/xmas1.webp" alt="Colouring page: Christmas tree" loading="lazy" width="560" height="792"><figcaption>Christmas tree</figcaption></figure><figure><img src="img/xmas2.webp" alt="Colouring page: Snowman" loading="lazy" width="560" height="792"><figcaption>Snowman</figcaption></figure><figure><img src="img/xmas3.webp" alt="Colouring page: Dear Santa" loading="lazy" width="560" height="792"><figcaption>Dear Santa</figcaption></figure><figure><img src="img/xmas4.webp" alt="Colouring page: Hello 2027" loading="lazy" width="560" height="792"><figcaption>Hello 2027</figcaption></figure><figure><img src="img/xmas5.webp" alt="Colouring page: Finish the snowflake" loading="lazy" width="560" height="792"><figcaption>Finish the snowflake</figcaption></figure><figure><img src="img/xmas6.webp" alt="Colouring page: My lap around the Sun" loading="lazy" width="560" height="792"><figcaption>My lap around the Sun</figcaption></figure></div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="wrap about">
+  <img src="img/psi.webp" alt="Psi the little wave reading an open book under the stars" width="480" height="480" loading="lazy">
+  <div>
+   <span class="eyebrow">Meet Psi and Mum</span>
+   <h2>A little wave with a very big “why?”</h2>
+   <p>Psi asks the questions every small child asks: why can’t I catch my shadow, is a pebble alive, why are there 60 minutes in an hour? Mum never just gives the answer. Together they wonder, test and find out.</p>
+   <p>Each story ends with a simple experiment or game you can try at home with things from the kitchen drawer, plus a free companion app with read-along narration. Scan the QR code in the book to open it.</p>
+   <div class="pills"><span>🔬 Real science</span><span>🗣 Read-along</span><span>🎮 Free games</span><span>👪 Made for reading together</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="books">
+ <div class="wrap">
+  <div class="h2"><span class="eyebrow">The library</span><h2>21 stories, 3 worlds to explore</h2><p>Psi’s Big Questions is coming soon in print. Here’s what’s on the shelf.</p></div>
+  <div class="tabs" role="toolbar" aria-label="Book series"><button class="tab on" data-s="physics" style="--c:#5b8def" aria-pressed="true">Physics <small>7</small></button><button class="tab" data-s="maths" style="--c:#f08a3c" aria-pressed="false">Maths <small>8</small></button><button class="tab" data-s="nature" style="--c:#3fae6a" aria-pressed="false">Nature <small>6</small></button></div>
+  <div class="shelf on" id="s-physics"><p class="sub">Pushes, levers, shadows, ice and air</p><div class="grid"><article class="book" style="--c:#5b8def"><div class="art"><img src="img/vgz6vlni.webp" alt="Illustration from Psi and the Push of the World" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Push of the World</h3><p class="q">“Did Psi just move the whole Earth?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Friction Race</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/hsqcf72n.webp" alt="Illustration from Psi and the Lever That Lifted Mummy" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Lever That Lifted Mummy</h3><p class="q">“Could you lift a car with a lever?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Coin Lever</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/0cz6skej.webp" alt="Illustration from Psi and the Electric Parade" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Electric Parade</h3><p class="q">“Spoon, coin or peg: which lets electricity through?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Parade Tester</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/wnua11ty.webp" alt="Illustration from Psi and the Shadow That Copied Her" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Shadow That Copied Her</h3><p class="q">“Why can’t you ever catch your shadow?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Shadow Clock</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/631a75l9.webp" alt="Illustration from Psi and the Melting Snowman" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Melting Snowman</h3><p class="q">“Could a snowman become a cloud?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Ice Race</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/8h8hucm2.webp" alt="Illustration from Psi and the Boat That Would Not Sink" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Boat That Would Not Sink</h3><p class="q">“Why does a giant ship float?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Clay Boat Challenge</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#5b8def"><div class="art"><img src="img/l7uzvkms.webp" alt="Illustration from Psi and the Invisible Ocean of Air" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Invisible Ocean of Air</h3><p class="q">“Why do crisp packets puff up on a mountain?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Magic Card</b></p><span class="soon">Coming soon in print</span></div></article></div></div><div class="shelf" id="s-maths"><p class="sub">Tens, sharing, measuring, time and chance</p><div class="grid"><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/lsgsrd7l.webp" alt="Illustration from Psi and the Tower of Tens" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Tower of Tens</h3><p class="q">“How do you count all the way to 100?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Bead Tower</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/whpk9dkp.webp" alt="Illustration from Psi and the Shell Market" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Shell Market</h3><p class="q">“What makes two sides of a sum balance?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Seesaw Sums</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/3heai970.webp" alt="Illustration from Psi and the Garden of Rows" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Garden of Rows</h3><p class="q">“3 rows of 4 or 4 rows of 3?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Strawberry Share</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/uwadfemi.webp" alt="Illustration from Psi and the Ruler Race" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Ruler Race</h3><p class="q">“Why don’t we measure with our feet?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Measure Lab</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/k4a9fz6v.webp" alt="Illustration from Psi and the Clock That Ticked in Circles" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Clock That Ticked in Circles</h3><p class="q">“Why are there 60 minutes in an hour?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Clock Tower</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/wlk3d0c9.webp" alt="Illustration from Psi and the Penny Jar" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Penny Jar</h3><p class="q">“Why do we even have money?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Toy Shop Change</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/5td84o4b.webp" alt="Illustration from Psi and the Shape Parade" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Shape Parade</h3><p class="q">“How many faces does a cube have?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Shape Counter</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#f08a3c"><div class="art"><img src="img/96x982pe.webp" alt="Illustration from Psi and the Chance of Rain" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Chance of Rain</h3><p class="q">“Will it rain on Saturday?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Coin Flip Lab</b></p><span class="soon">Coming soon in print</span></div></article></div></div><div class="shelf" id="s-nature"><p class="sub">Living things, seeds, food chains and bodies</p><div class="grid"><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/ud32tiph.webp" alt="Illustration from Psi and the Meadow of Living Things" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Meadow of Living Things</h3><p class="q">“Is a pebble alive?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Alive or Not?</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/3h0ma5a6.webp" alt="Illustration from Psi and the Seed That Said Hello" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Seed That Said Hello</h3><p class="q">“What does a seed need to grow?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Grow Sprout</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/7oyd6xja.webp" alt="Illustration from Psi and the Lunchbox Chain" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Lunchbox Chain</h3><p class="q">“Where does your lunch really come from?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Food Chain Builder</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/f0atb9dl.webp" alt="Illustration from Psi and the Body Orchestra" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Body Orchestra</h3><p class="q">“Why does your heart drum faster when you jump?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Body Orchestra</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/up6wymus.webp" alt="Illustration from Psi and the Animal Families" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Animal Families</h3><p class="q">“Is a whale a fish?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Animal Sorter</b></p><span class="soon">Coming soon in print</span></div></article><article class="book" style="--c:#3fae6a"><div class="art"><img src="img/mudygmhf.webp" alt="Illustration from Psi and the Tadpole That Grew Legs" loading="lazy" width="640" height="336"></div>
+<div class="bt"><h3>Psi and the Tadpole That Grew Legs</h3><p class="q">“How does a tadpole become a frog?”</p><p class="g"><span>🎮</span> Free game inside: <b>Psi’s Life-Cycle Pond</b></p><span class="soon">Coming soon in print</span></div></article></div></div>
+ </div>
+</section>
+
+<section id="grownups">
+ <div class="wrap">
+  <div class="h2"><span class="eyebrow">For grown-ups</span><h2>Small habits, backed by research</h2><p>Every tip we share is checked against a peer-reviewed study. Here are a few favourites.</p></div>
+  <div class="tips"><div class="tip"><div class="ti">📚</div><h3>Little books, big numbers</h3><p>Reading one picture book a day adds up to roughly 300,000 words heard by age five. Five a day: about 1.5 million.</p><cite>Logan et al., 2019, <i>J. Dev. Behav. Pediatr.</i></cite></div><div class="tip"><div class="ti">💬</div><h3>Ask, don’t just read</h3><p>When parents asked open questions during story time, children’s language jumped ahead in a matter of weeks.</p><cite>Whitehurst et al., 1988, <i>Dev. Psychology</i></cite></div><div class="tip"><div class="ti">😴</div><h3>Naps help memories stick</h3><p>Preschoolers remembered a morning learning game better after a nap than after staying awake.</p><cite>Kurdziel, Duclos &amp; Spencer, 2013, <i>PNAS</i></cite></div><div class="tip"><div class="ti">🧩</div><h3>Puzzles build space skills</h3><p>Toddlers who played with puzzles more often showed stronger spatial skills a few years later.</p><cite>Levine et al., 2012, <i>Dev. Psychology</i></cite></div><div class="tip"><div class="ti">🌱</div><h3>Mistakes are part of learning</h3><p>Children pick up how their parents react to failure, and that shapes whether they believe ability can grow.</p><cite>Haimovitz &amp; Dweck, 2016, <i>Psych. Science</i></cite></div><div class="tip"><div class="ti">🤝</div><h3>Keep your promises</h3><p>Children waited around four times longer for a treat when the adult had kept their word earlier.</p><cite>Kidd, Palmeri &amp; Aslin, 2013, <i>Cognition</i></cite></div></div>
+ </div>
+</section>
+
+<section id="follow">
+ <div class="wrap">
+  <h2 style="font-size:clamp(34px,4.6vw,52px)">Story time, every day</h2>
+  <p style="font-size:19px;max-width:620px;margin:10px auto 0">New read-along stories, kitchen experiments and research-backed tips for parents. Come and say hello!</p>
+  <div class="socials">
+   <a href="https://www.instagram.com/tillyharpwood/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</a>
+   <a href="https://www.tiktok.com/@tilly.harpwood" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46V8.2A6.5 6.5 0 1 0 17 14.5V8.7a6.7 6.7 0 0 0 4 1.3V7a4 4 0 0 1-4-4z" fill="currentColor"/></svg>TikTok</a>
+   <a href="https://www.youtube.com/channel/UCaSVn3QMo4JP7ZCp-yMyB5w" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>YouTube</a>
+   <a href="https://www.facebook.com/1489014520967634" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v7h4v-7h3l1-4h-4V8z" fill="currentColor"/></svg>Facebook</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p><b>Tilly Harpwood</b> · Psi’s Big Questions</p>
+ <p>Got one of the books? Scan the QR code inside to open its free game and read-along story.</p>
+ <p>© 2026 Tilly Harpwood</p>
+</div></footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===t);x.setAttribute('aria-pressed',x===t)});
+ document.querySelectorAll('.shelf').forEach(s=>s.classList.toggle('on',s.id==='s-'+t.dataset.s));
+}));
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const s=document.querySelector('.snow');
+ for(let i=0;i<34;i++){const f=document.createElement('i');f.textContent=i%3?'•':'❄';
+  f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*16)+'px';
+  f.style.animationDuration=(9+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*20)+'s';f.style.opacity=.3+Math.random()*.6;s.appendChild(f)}
+}
+</script>
+</body>
+</html>
